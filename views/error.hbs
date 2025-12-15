@@ -1,0 +1,89 @@
+{{#if error}}
+<div class="flash-message flash-error flash-show">
+	<span class="flash-icon">⚠️</span>
+	<span class="flash-text">{{error}}</span>
+	<button class="flash-close" onclick="this.parentElement.style.display='none'">×</button>
+</div>
+{{/if}}
+
+{{#if success}}
+<div class="flash-message flash-success flash-show">
+	<span class="flash-icon">✓</span>
+	<span class="flash-text">{{success}}</span>
+	<button class="flash-close" onclick="this.parentElement.style.display='none'">×</button>
+</div>
+{{/if}}
+
+<style>
+.flash-message {
+	position: relative;
+	padding: 15px 20px;
+	margin-bottom: 20px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	animation: slideDown 0.3s ease-out;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 1000;
+}
+
+.flash-error {
+	background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+	color: #fff;
+	border-left: 4px solid #c92a2a;
+}
+
+.flash-success {
+	background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+	color: #fff;
+	border-left: 4px solid #2b8a3e;
+}
+
+.flash-icon {
+	font-size: 20px;
+	flex-shrink: 0;
+}
+
+.flash-text {
+	flex: 1;
+	font-weight: 500;
+}
+
+.flash-close {
+	background: rgba(255, 255, 255, 0.3);
+	border: none;
+	color: #fff;
+	font-size: 20px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	transition: background 0.2s;
+	flex-shrink: 0;
+}
+
+.flash-close:hover {
+	background: rgba(255, 255, 255, 0.5);
+}
+
+.flash-show {
+	display: flex !important;
+	animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+</style>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>{{title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/assets/images/favicon.ico">
+    
+    <!-- DataTables -->
+    <link href="/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    
+    <!-- Bootstrap Css -->
+    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <!-- Font Vazir-->
+    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
+    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+</head>
+
+<body data-sidebar="dark">
+<div id="layout-wrapper">
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <div class="navbar-brand-box">
+                    <a href="/dashboard" class="logo logo-dark">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                    <a href="/dashboard" class="logo logo-light">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px;" src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px;" src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                </div>
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+            </div>
+            <div class="d-flex">
+                <div class="dropdown d-inline-block">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" href="#"><i class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i> مشخصات</a>
+                        <a class="dropdown-item" href="#"><i class="mdi mdi-wallet font-size-17 text-muted align-middle me-1"></i> کیف پول من</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="vertical-menu">
+        <div data-simplebar class="h-100">
+            <div id="sidebar-menu">
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">پیشخوان</li>
+                    {{#if (eq role 'admin')}}
+                    <li>
+                        <a href="/admin/users" class="waves-effect">
+                            <i class="mdi mdi-account-group"></i>
+                            <span>لیست کاربران</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/requests" class="waves-effect">
+                            <i class="mdi mdi-chart-line"></i>
+                            <span>تعداد درخواست ها کلی</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/settings" class="waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                            <span>تنظیمات</span>
+                        </a>
+                    </li>
+                    {{/if}}
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="page-title-box">
+                            <h4>لیست کاربران</h4>
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
+                                <li class="breadcrumb-item active">لیست کاربران</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                {{#if success}}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{success}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {{/if}}
+                {{#if error}}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{error}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {{/if}}
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">مدیریت کاربران</h4>
+                                <p class="card-title-desc">مدیریت و ویرایش اطلاعات کاربران سیستم</p>
+
+                                <table id="datatable-users" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                    <thead>
+                                    <tr>
+                                        <th>نام کاربری</th>
+                                        <th>شماره تلفن</th>
+                                        <th>ایمیل</th>
+                                        <th>نام</th>
+                                        <th>نام خانوادگی</th>
+                                        <th>نقش</th>
+                                        <th>کیف پول</th>
+                                        <th>تعداد درخواست‌ها</th>
+                                        <th>وضعیت</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {{#each users}}
+                                    <tr>
+                                        <td>{{this.username}}</td>
+                                        <td>{{this.phone}}</td>
+                                        <td>{{this.email}}</td>
+                                        <td>{{this.firstName}}</td>
+                                        <td>{{this.lastName}}</td>
+                                        <td>
+                                            <span class="badge {{#if (eq this.role 'admin')}}bg-danger{{else}}bg-primary{{/if}}">
+                                                {{this.role}}
+                                            </span>
+                                        </td>
+                                        <td>{{this.wallet}} تومان</td>
+                                        <td>{{this.apiUsage.totalRequests}}</td>
+                                        <td>
+                                            <span class="badge {{#if this.isActive}}bg-success{{else}}bg-danger{{/if}}">
+                                                {{#if this.isActive}}فعال{{else}}غیرفعال{{/if}}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="/admin/users/edit/{{this._id}}" class="btn btn-sm btn-primary">
+                                                <i class="mdi mdi-pencil"></i> ویرایش
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12">
+                        © <script>document.write(new Date().getFullYear())</script> ادمین استعلام
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div class="rightbar-overlay"></div>
+
+<script src="/assets/libs/jquery/jquery.min.js"></script>
+<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="/assets/libs/simplebar/simplebar.min.js"></script>
+<script src="/assets/libs/node-waves/waves.min.js"></script>
+<script src="/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+<script src="/assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+<script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $('#datatable-users').DataTable({
+        language: {
+            url: '//cdn.datatables.net/plug-ins/1.11.5/i18n/Persian.json'
+        },
+        order: [[0, 'desc']],
+        responsive: true
+    });
+});
+</script>
+
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

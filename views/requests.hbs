@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>{{title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/assets/images/favicon.ico">
+    
+    <!-- Bootstrap Css -->
+    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <!-- Font Vazir-->
+    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
+    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+</head>
+
+<body data-sidebar="dark">
+<div id="layout-wrapper">
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <div class="navbar-brand-box">
+                    <a href="/dashboard" class="logo logo-dark">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                    <a href="/dashboard" class="logo logo-light">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                </div>
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+            </div>
+            <div class="d-flex">
+                <div class="dropdown d-inline-block">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="vertical-menu">
+        <div data-simplebar class="h-100">
+            <div id="sidebar-menu">
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">پیشخوان</li>
+                    <li>
+                        <a href="/dashboard" class="waves-effect">
+                            <i class="mdi mdi-view-dashboard"></i>
+                            <span>داشبورد</span>
+                        </a>
+                    </li>
+                    {{#if (eq role 'user')}}
+                    <li>
+                        <a href="/dashboard/api-keys" class="waves-effect">
+                            <i class="mdi mdi-key"></i>
+                            <span>لیست api key</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/dashboard/requests" class="waves-effect">
+                            <i class="mdi mdi-format-list-bulleted"></i>
+                            <span>لیست درخواست ها</span>
+                        </a>
+                    </li>
+                    {{/if}}
+                    {{#if (eq role 'admin')}}
+                    <li>
+                        <a href="/admin/users" class="waves-effect">
+                            <i class="mdi mdi-account-group"></i>
+                            <span>لیست کاربران</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/requests" class="waves-effect">
+                            <i class="mdi mdi-chart-line"></i>
+                            <span>تعداد درخواست ها کلی</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/settings" class="waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                            <span>تنظیمات</span>
+                        </a>
+                    </li>
+                    {{/if}}
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="page-title-box">
+                            <h4>لیست درخواست ها</h4>
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
+                                <li class="breadcrumb-item active">لیست درخواست ها</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <!-- end page title -->
+
+                {{#if error}}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{error}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {{/if}}
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h4 class="card-title mb-0">درخواست های انجام شده</h4>
+                                </div>
+                                <p class="card-title-desc">لیست کامل درخواست های API شما</p>
+
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped mb-0">
+                                        <thead class="table-light">
+                                        <tr>
+                                            <th>شناسه</th>
+                                            <th>نوع درخواست</th>
+                                            <th>متد</th>
+                                            <th>وضعیت</th>
+                                            <th>هزینه</th>
+                                            <th>تاریخ</th>
+                                            <th>IP</th>
+                                            <th>خطا</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        {{#if requestLogs}}
+                                            {{#each requestLogs}}
+                                            <tr>
+                                                <td><small>#{{this._id}}</small></td>
+                                                <td>{{this.endpointName}}</td>
+                                                <td><span class="badge bg-info">{{this.method}}</span></td>
+                                                <td>
+                                                    {{#if this.success}}
+                                                        <span class="badge bg-success">موفق</span>
+                                                    {{else}}
+                                                        <span class="badge bg-danger">ناموفق</span>
+                                                    {{/if}}
+                                                </td>
+                                                <td>{{#if this.cost}}{{this.cost}}{{else}}0{{/if}} تومان</td>
+                                                <td>{{this.createdAt}}</td>
+                                                <td><small class="text-muted">{{this.ipAddress}}</small></td>
+                                                <td>
+                                                    {{#if this.errorMessage}}
+                                                        <span class="text-danger" title="{{this.errorMessage}}">
+                                                            <i class="mdi mdi-alert-circle"></i>
+                                                        </span>
+                                                    {{else}}
+                                                        <span class="text-success">-</span>
+                                                    {{/if}}
+                                                </td>
+                                            </tr>
+                                            {{/each}}
+                                        {{else}}
+                                            <tr>
+                                                <td colspan="8" class="text-center text-muted">
+                                                    هیچ درخواستی یافت نشد
+                                                </td>
+                                            </tr>
+                                        {{/if}}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12">
+                        © <script>document.write(new Date().getFullYear())</script> پنل امیر پی <span class="d-none d-sm-inline-block"> - سرویس استعلام</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- end main content-->
+
+</div>
+<!-- END layout-wrapper -->
+
+<div class="rightbar-overlay"></div>
+
+<!-- JAVASCRIPT -->
+<script src="/assets/libs/jquery/jquery.min.js"></script>
+<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="/assets/libs/simplebar/simplebar.min.js"></script>
+<script src="/assets/libs/node-waves/waves.min.js"></script>
+<!-- App js -->
+<script src="/assets/js/app.js"></script>
+
+</body>
+</html>
+

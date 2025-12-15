@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="keywords" content="Digital marketing agency, Digital marketing company, Digital marketing services, sass, software company">
+	<meta name="description" content="سرویس استعلام امیر پی - ارائه API های استعلام و تطبیق اطلاعات با بالاترین سطح امنیت و سرعت">
+	<meta property="og:site_name" content="سرویس استعلام امیر پی">
+	<meta property="og:url" content="https://estelam.amirpay.ir/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="سرویس استعلام امیر پی - API های استعلام و تطبیق اطلاعات">
+	<meta name='og:image' content='images/assets/ogg.png'>
+	<!-- For IE -->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<!-- For Resposive Device -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- For Window Tab Color -->
+	<!-- Chrome, Firefox OS and Opera -->
+	<meta name="theme-color" content="#2a2a2a">
+	<!-- Windows Phone -->
+	<meta name="msapplication-navbutton-color" content="#2a2a2a">
+	<!-- iOS Safari -->
+	<meta name="apple-mobile-web-app-status-bar-style" content="#2a2a2a">
+	<title>{{#if title}}{{title}}{{else}}سرویس استعلام امیر پی - API های استعلام و تطبیق اطلاعات{{/if}}</title>
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" sizes="56x56" href="/images/fav-icon/icon.png">
+	<!-- Main style sheet -->
+	<link rel="stylesheet" type="text/css" href="/css/style.css">
+	<!-- responsive style sheet -->
+	<link rel="stylesheet" type="text/css" href="/css/responsive.css">
+
+	<!-- Fix Internet Explorer ______________________________________-->
+	<!--[if lt IE 9]>
+		<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+		<script src="vendor/html5shiv.js"></script>
+		<script src="vendor/respond.js"></script>
+	<![endif]-->	
+</head>
+
+<body>
+	<div class="main-page-wrapper">
+		{{#if (eq body 'login')}}
+			{{> login}}
+		{{else if (eq body 'register')}}
+			{{> register}}
+		{{else if (eq body 'verify')}}
+			{{> verify}}
+		{{else if (eq body 'dashboard')}}
+			{{> dashboard}}
+		{{else if (eq body 'api-keys')}}
+			{{> api-keys}}
+		{{else if (eq body 'admin-users')}}
+			{{> admin-users}}
+		{{else if (eq body 'admin-requests')}}
+			{{> admin-requests}}
+		{{else if (eq body 'admin-settings')}}
+			{{> admin-settings}}
+		{{else}}
+			{{> landing}}
+		{{/if}}
+
+		<!-- Optional JavaScript _____________________________  -->
+		<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+		<!-- jQuery -->
+		<script src="/vendor/jquery.min.js"></script>
+		<!-- Popper js -->
+		<script src="/vendor/popper.js/popper.min.js"></script>
+		<!-- Bootstrap JS -->
+		<script src="/vendor/bootstrap/js/bootstrap.min.js"></script>
+		<!-- menu  -->
+		<script src="/vendor/mega-menu/assets/js/custom.js"></script>
+		<!-- AOS js -->
+		<script src="/vendor/aos-next/dist/aos.js"></script>
+		<!-- js count to -->
+		<script src="/vendor/jquery.appear.js"></script>
+		<script src="/vendor/jquery.countTo.js"></script>
+		<!-- Slick Slider -->
+		<script src="/vendor/slick/slick.min.js"></script>
+		<!-- Theme js -->
+		<script src="/js/theme.js"></script>
+	</div> <!-- /.main-page-wrapper -->
+</body>
+</html>

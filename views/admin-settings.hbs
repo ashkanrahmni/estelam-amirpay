@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>{{title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/assets/images/favicon.ico">
+    
+    <!-- Bootstrap Css -->
+    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <!-- Font Vazir-->
+    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
+    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+</head>
+
+<body data-sidebar="dark">
+<div id="layout-wrapper">
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <div class="navbar-brand-box">
+                    <a href="/dashboard" class="logo logo-dark">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                    <a href="/dashboard" class="logo logo-light">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                </div>
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+            </div>
+            <div class="d-flex">
+                <div class="dropdown d-inline-block">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="vertical-menu">
+        <div data-simplebar class="h-100">
+            <div id="sidebar-menu">
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">پیشخوان</li>
+                    {{#if (eq role 'admin')}}
+                    <li>
+                        <a href="/admin/users" class="waves-effect">
+                            <i class="mdi mdi-account-group"></i>
+                            <span>لیست کاربران</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/requests" class="waves-effect">
+                            <i class="mdi mdi-chart-line"></i>
+                            <span>تعداد درخواست ها کلی</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/settings" class="waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                            <span>تنظیمات</span>
+                        </a>
+                    </li>
+                    {{/if}}
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="page-title-box">
+                            <h4>تنظیمات سیستم</h4>
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
+                                <li class="breadcrumb-item active">تنظیمات</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                {{#if success}}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{success}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {{/if}}
+                {{#if error}}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{error}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {{/if}}
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">تنظیمات عمومی</h4>
+                                <p class="card-title-desc">مدیریت تنظیمات سیستم</p>
+
+                                <form action="/admin/settings" method="POST">
+                                    <div class="mb-3 row">
+                                        <label for="commission" class="col-md-2 col-form-label">کمیسیون (مبلغ بابت هر درخواست)</label>
+                                        <div class="col-md-10">
+                                            <input class="form-control" type="number" value="{{#if settings.commission}}{{settings.commission}}{{else}}0{{/if}}" id="commission" name="commission" step="0.01" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="email" class="col-md-2 col-form-label">ایمیل پشتیبانی</label>
+                                        <div class="col-md-10">
+                                            <input class="form-control" type="email" value="{{#if settings.email}}{{settings.email}}{{else}}support@amirpay.top{{/if}}" id="email" name="email" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="phone" class="col-md-2 col-form-label">شماره تماس</label>
+                                        <div class="col-md-10">
+                                            <input class="form-control" type="text" value="{{#if settings.phone}}{{settings.phone}}{{/if}}" id="phone" name="phone" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="address" class="col-md-2 col-form-label">آدرس</label>
+                                        <div class="col-md-10">
+                                            <input class="form-control" type="text" value="{{#if settings.address}}{{settings.address}}{{else}}Tehran, Iran{{/if}}" id="address" name="address" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="privactPolicy" class="col-md-2 col-form-label">سیاست حریم خصوصی</label>
+                                        <div class="col-md-10">
+                                            <textarea class="form-control" id="privactPolicy" name="privactPolicy" rows="5">{{#if settings.privactPolicy}}{{settings.privactPolicy}}{{/if}}</textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="termsOfService" class="col-md-2 col-form-label">شرایط استفاده</label>
+                                        <div class="col-md-10">
+                                            <textarea class="form-control" id="termsOfService" name="termsOfService" rows="5">{{#if settings.termsOfService}}{{settings.termsOfService}}{{/if}}</textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-10 offset-md-2">
+                                            <button type="submit" class="btn btn-primary">ذخیره تنظیمات</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12">
+                        © <script>document.write(new Date().getFullYear())</script> ادمین استعلام
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div class="rightbar-overlay"></div>
+
+<script src="/assets/libs/jquery/jquery.min.js"></script>
+<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="/assets/libs/simplebar/simplebar.min.js"></script>
+<script src="/assets/libs/node-waves/waves.min.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

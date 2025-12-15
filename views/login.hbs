@@ -1,0 +1,82 @@
+<!-- ===================================================
+	Loading Transition
+==================================================== -->
+<section>
+	<div id="preloader">
+		<div id="ctn-preloader" class="ctn-preloader">
+			<div class="animation-preloader">
+				<div class="spinner"></div>
+			</div>	
+		</div>
+	</div>
+</section>
+
+<!-- 
+=============================================
+	Sign In
+============================================== 
+-->
+<div class="user-data-page clearfix d-lg-flex">
+	<div class="illustration-wrapper d-flex align-items-center justify-content-between flex-column">
+		<h3 class="font-rubik">هنوز حساب کاربری ندارید؟ <a href="/auth/register">ثبت نام کنید</a></h3>
+		<div class="illustration-holder">
+			<img src="/images/ils_08.svg" alt="" class="illustration">
+			<img src="/images/ils_08.1.svg" alt="" class="shapes shape-one">
+			<img src="/images/ils_08.2.svg" alt="" class="shapes shape-two">
+		</div>
+	</div> <!-- /.illustration-wrapper -->
+
+	<div class="form-wrapper">
+		<div class="d-flex justify-content-between">
+			<div class="logo"><a href="/"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt=""></a></div>
+			<a href="/" class="font-rubik go-back-button">برگشت به خانه</a>
+		</div>
+		<form action="/auth/login" method="POST" class="user-data-form mt-80 md-mt-40">
+			<h2>سلام رفیق،   <br> خوش اومدی!</h2>
+			<p class="header-info pt-30 pb-50">هنوز حساب کاربری ندارید؟ <a href="/auth/register">ثبت نام کنید</a></p>
+
+			{{> error}}
+
+			<div class="row">
+				<div class="col-12">
+					<div class="input-group-meta mb-80 sm-mb-70">
+						<label>نام کاربری یا شماره تلفن</label>
+						<input type="text" name="usernameOrPhone" placeholder="نام کاربری یا شماره تلفن" required>
+					</div>
+				</div>
+				<div class="col-12">
+					<div class="input-group-meta mb-15">
+						<label>رمز ورود</label>
+						<input type="password" name="password" placeholder="رمز ورود وارد کنید" class="pass_log_id" required>
+						<span class="placeholder_icon"><span class="passVicon"><img src="/images/icon/view.svg" alt=""></span></span>
+					</div>
+				</div>
+				<div class="col-12">
+					<div class="agreement-checkbox d-flex justify-content-between align-items-center">
+						<a href="#">فراموشی رمز عبور؟</a>
+					</div> <!-- /.agreement-checkbox -->
+				</div>
+				<div class="col-12">
+					<button type="submit" class="theme-btn-one mt-50 mb-50">ورود</button>
+				</div>
+				<div class="col-12">
+					<p class="text-center font-rubik copyright-text">© 2024 سرویس استعلام امیر پی</p>
+				</div>
+			</div>
+		</form>
+	</div> <!-- /.form-wrapper -->
+</div> <!-- /.user-data-page -->
+
+<script>
+// Auto-hide flash messages after 5 seconds
+document.addEventListener('DOMContentLoaded', function() {
+	const flashMessages = document.querySelectorAll('.flash-message');
+	flashMessages.forEach(function(msg) {
+		if (msg.classList.contains('flash-error')) {
+			setTimeout(function() {
+				msg.style.display = 'none';
+			}, 5000);
+		}
+	});
+});
+</script>
