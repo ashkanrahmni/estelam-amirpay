@@ -1,52 +1,45 @@
-# Build stage
 FROM node:20-alpine AS builder
 
-WORKDIR /app
+WORKDIR /estelam-switch-app
 
-# Copy package files
 COPY package*.json ./
 COPY tsconfig*.json ./
 COPY nest-cli.json ./
 
-# Install dependencies
-RUN npm ci
+RUN npm i --legacy-peer-deps
 
-# Copy source code
 COPY . .
 
-# Build the application
 RUN npm run build
 
-# Production stage
 FROM node:20-alpine AS production
 
-WORKDIR /app
+WORKDIR /estelam-switch-app
 
-# Copy package files
+ARG PORT=4500
+ARG NODE_ENV=production
+
+xENV PORT=${PORT}
+ENV NODE_ENV=${NODE_ENV}
+
 COPY package*.json ./
 
-# Install only production dependencies
-RUN npm ci --only=production && npm cache clean --force
+RUN npm i --legacy-peer-deps && npm cache clean --force
 
-# Copy built application from builder stage
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/views ./views
+COPY --from=builder /estelam-switch-app/dist ./dist
+COPY --from=builder /estelam-switch-app/public ./public
+COPY --from=builder /estelam-switch-app/views ./views
 
-# Create non-root user for security
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nestjs -u 1001 && \
     chown -R nestjs:nodejs /app
 
 USER nestjs
 
-# Expose port
-EXPOSE 4500
+EXPOSE ${PORT}
 
-# Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:4500', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"
+  CMD node -e "require('http').get('http://localhost:' + process.env.PORT, (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"
 
-# Start the application
 CMD ["node", "dist/main.js"]
 

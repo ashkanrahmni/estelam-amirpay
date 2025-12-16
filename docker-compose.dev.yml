@@ -5,14 +5,22 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.dev
+      args:
+        - PORT=${PORT:-4500}
+        - NODE_ENV=${NODE_ENV:-development}
     container_name: estelam-app-dev
+    env_file:
+      - .env
     ports:
-      - "${PORT:-4500}:4500"
+      - "${PORT:-4500}:${PORT:-4500}"
     environment:
-      - NODE_ENV=development
-      - PORT=4500
+      - NODE_ENV=${NODE_ENV:-development}
+      - PORT=${PORT:-4500}
       - MONGO_URI=${MONGO_URI:-mongodb://mongo:27017/estelam}
       - JWT_SECRET=${JWT_SECRET:-1j1xp20n610825p391y3h}
+      - KAVENEGAR_API_KEY=${KAVENEGAR_API_KEY}
+      - JIBIT_API_KEY=${JIBIT_API_KEY}
+      - JIBIT_SECRET_KEY=${JIBIT_SECRET_KEY}
     depends_on:
       mongo:
         condition: service_healthy

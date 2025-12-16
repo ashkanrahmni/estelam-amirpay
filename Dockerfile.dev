@@ -3,6 +3,14 @@ FROM node:20-alpine
 
 WORKDIR /app
 
+# Accept build arguments for environment variables
+ARG PORT=4500
+ARG NODE_ENV=development
+
+# Set environment variables
+ENV PORT=${PORT}
+ENV NODE_ENV=${NODE_ENV}
+
 # Copy package files
 COPY package*.json ./
 
@@ -12,8 +20,8 @@ RUN npm install
 # Copy source code
 COPY . .
 
-# Expose port
-EXPOSE 4500
+# Expose port (configurable via ARG)
+EXPOSE ${PORT}
 
 # Start in development mode with watch
 CMD ["npm", "run", "start:dev"]

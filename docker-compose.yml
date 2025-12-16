@@ -5,14 +5,22 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - PORT=${PORT:-4500}
+        - NODE_ENV=${NODE_ENV:-production}
     container_name: estelam-app
+    env_file:
+      - .env
     ports:
-      - "${PORT:-4500}:4500"
+      - "${PORT:-4500}:${PORT:-4500}"
     environment:
-      - NODE_ENV=production
-      - PORT=4500
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${PORT:-4500}
       - MONGO_URI=${MONGO_URI:-mongodb://mongo:27017/estelam}
       - JWT_SECRET=${JWT_SECRET:-1j1xp20n610825p391y3h}
+      - KAVENEGAR_API_KEY=${KAVENEGAR_API_KEY}
+      - JIBIT_API_KEY=${JIBIT_API_KEY}
+      - JIBIT_SECRET_KEY=${JIBIT_SECRET_KEY}
     depends_on:
       mongo:
         condition: service_healthy
@@ -23,7 +31,7 @@ services:
     networks:
       - estelam-network
     healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://localhost:4500', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:' + process.env.PORT, (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
       interval: 30s
       timeout: 3s
       retries: 3

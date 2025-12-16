@@ -51,13 +51,34 @@ $ npm run start:prod
 - Docker and Docker Compose installed on your system
 
 ### Environment Variables
-Create a `.env` file in the root directory with the following variables:
+Create a `.env` file in the root directory with the following variables (all 7 required):
 ```env
+# 1. Application Port
 PORT=4500
+
+# 2. MongoDB Connection URI
 MONGO_URI=mongodb://mongo:27017/estelam
+
+# 3. Node Environment
+NODE_ENV=production
+
+# 4. JWT Secret Key
 JWT_SECRET=your-secret-key-here
+
+# 5. Kavenegar API Key (for SMS)
+KAVENEGAR_API_KEY=your-kavenegar-api-key
+
+# 6. Jibit API Key
+JIBIT_API_KEY=your-jibit-api-key
+
+# 7. Jibit Secret Key
+JIBIT_SECRET_KEY=your-jibit-secret-key
+
+# MongoDB Port (for docker-compose)
 MONGO_PORT=27017
 ```
+
+**Note:** The Docker Compose files automatically load environment variables from the `.env` file using the `env_file` directive.
 
 ### Running with Docker
 
