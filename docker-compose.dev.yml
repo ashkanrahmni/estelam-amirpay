@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: estelam-app-dev
+    ports:
+      - "${PORT:-4500}:4500"
+    environment:
+      - NODE_ENV=development
+      - PORT=4500
+      - MONGO_URI=${MONGO_URI:-mongodb://mongo:27017/estelam}
+      - JWT_SECRET=${JWT_SECRET:-1j1xp20n610825p391y3h}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./public:/app/public
+      - ./views:/app/views
+    command: npm run start:dev
+    restart: unless-stopped
+    networks:
+      - estelam-network
+
+  mongo:
+    image: mongo:7.0
+    container_name: estelam-mongo-dev
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=estelam
+    volumes:
+      - mongo-data-dev:/data/db
+    restart: unless-stopped
+    networks:
+      - estelam-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+volumes:
+  mongo-data-dev:
+    driver: local
+
+networks:
+  estelam-network:
+    driver: bridge
+

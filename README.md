@@ -45,6 +45,60 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+## Docker
+
+### Prerequisites
+- Docker and Docker Compose installed on your system
+
+### Environment Variables
+Create a `.env` file in the root directory with the following variables:
+```env
+PORT=4500
+MONGO_URI=mongodb://mongo:27017/estelam
+JWT_SECRET=your-secret-key-here
+MONGO_PORT=27017
+```
+
+### Running with Docker
+
+#### Production Mode
+```bash
+# Build and start containers
+$ docker-compose up -d
+
+# View logs
+$ docker-compose logs -f
+
+# Stop containers
+$ docker-compose down
+
+# Stop and remove volumes (clears database)
+$ docker-compose down -v
+```
+
+#### Development Mode
+```bash
+# Start in development mode with hot-reload
+$ docker-compose -f docker-compose.dev.yml up
+
+# Build and start in background
+$ docker-compose -f docker-compose.dev.yml up -d --build
+```
+
+### Building Docker Image Manually
+```bash
+# Build the image
+$ docker build -t estelam-app .
+
+# Run the container
+$ docker run -p 4500:4500 --env-file .env estelam-app
+```
+
+### Accessing the Application
+- Application: http://localhost:4500
+- API Documentation (Swagger): http://localhost:4500/api
+- MongoDB: localhost:27017 (if exposed)
+
 ## Test
 
 ```bash
