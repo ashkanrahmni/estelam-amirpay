@@ -91,6 +91,7 @@ export class AdminService {
           ...request,
           userId: user || { _id: request.userId, username: 'Unknown', email: '' },
           createdAt,
+          requestData: request.requestData || {},
         };
       })
     );

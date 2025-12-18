@@ -38,6 +38,7 @@ export class RequestsService {
           ? new Date(log.createdAt).toLocaleString('fa-IR')
           : '',
         endpointName: this.getEndpointName(log.endpoint),
+        requestData: log.requestData || {},
       })),
       total,
       page,

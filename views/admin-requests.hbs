@@ -196,6 +196,7 @@
                                         <th>وضعیت</th>
                                         <th>هزینه</th>
                                         <th>تاریخ</th>
+                                        <th>اطلاعات درخواست</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -211,6 +212,15 @@
                                         </td>
                                         <td>{{this.cost}} تومان</td>
                                         <td>{{this.createdAt}}</td>
+                                        <td>
+                                            {{#if this.requestData}}
+                                                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#requestDataModal" onclick='showRequestData({{json this.requestData}}, "{{this.endpoint}}")'>
+                                                    <i class="mdi mdi-eye"></i> نمایش
+                                                </button>
+                                            {{else}}
+                                                <span class="text-muted">-</span>
+                                            {{/if}}
+                                        </td>
                                     </tr>
                                     {{/each}}
                                     </tbody>
@@ -236,6 +246,26 @@
 
 <div class="rightbar-overlay"></div>
 
+<!-- Modal for Request Data -->
+<div class="modal fade" id="requestDataModal" tabindex="-1" aria-labelledby="requestDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="requestDataModalLabel">اطلاعات درخواست</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="requestDataContent">
+                    <!-- Data will be populated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="/assets/libs/jquery/jquery.min.js"></script>
 <script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="/assets/libs/metismenu/metisMenu.min.js"></script>
@@ -247,6 +277,52 @@
 <script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
 
 <script>
+function showRequestData(requestData, endpoint) {
+    const contentDiv = document.getElementById('requestDataContent');
+    const modalLabel = document.getElementById('requestDataModalLabel');
+    
+    modalLabel.textContent = 'اطلاعات درخواست - ' + endpoint;
+    
+    let html = '<div class="table-responsive"><table class="table table-bordered">';
+    html += '<tbody>';
+    
+    // Field mapping for Persian labels
+    const fieldLabels = {
+        'accountNumber': 'شماره حساب',
+        'bankName': 'بانک',
+        'iban': 'شبا',
+        'cardNumber': 'شماره کارت',
+        'cardNo': 'شماره کارت',
+        'depositNumber': 'شماره سپرده',
+        'fullName': 'نام کامل',
+        'firstName': 'نام',
+        'lastName': 'نام خانوادگی',
+        'nationalCode': 'کد ملی',
+        'mobileNumber': 'شماره موبایل',
+        'postalCode': 'کد پستی',
+        'code': 'کد',
+        'type': 'نوع',
+        'fatherName': 'نام پدر',
+        'birthDate': 'تاریخ تولد',
+        'address': 'آدرس'
+    };
+    
+    // Display all fields from requestData
+    for (const [key, value] of Object.entries(requestData)) {
+        if (value !== null && value !== undefined && value !== '') {
+            const label = fieldLabels[key] || key;
+            html += '<tr>';
+            html += '<td><strong>' + label + ':</strong></td>';
+            html += '<td>' + value + '</td>';
+            html += '</tr>';
+        }
+    }
+    
+    html += '</tbody></table></div>';
+    
+    contentDiv.innerHTML = html;
+}
+
 $(document).ready(function() {
     $('#datatable-requests').DataTable({
         language: {
