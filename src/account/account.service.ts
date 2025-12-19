@@ -147,6 +147,7 @@ export class accountService implements OnModuleInit {
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -188,6 +189,7 @@ export class accountService implements OnModuleInit {
         ipAddress,
         userAgent,
         cost: commission, // Commission was deducted before request
+        typeRequest: 'jibit',
       });
 
       return {
@@ -243,11 +245,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/iban/inquiry',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -282,11 +285,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/iban/inquiry',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -347,11 +351,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/card/inquiry',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -386,11 +391,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/card/inquiry',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -449,11 +455,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/card/to-account',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -490,11 +497,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/card/to-account',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -556,11 +564,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/card/to-iban',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -600,11 +609,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/card/to-iban',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -655,11 +665,12 @@ export class accountService implements OnModuleInit {
             endpoint: '/api/availability/card-to-iban',
             method: 'POST',
             requestData: {},
-            responseData,
+            responseData: { ...responseData, cached: true },
             success: true,
             ipAddress,
             userAgent,
             cost: commission, // Commission was deducted
+            typeRequest: 'local',
           });
           
           return {
@@ -690,11 +701,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/availability/card-to-iban',
         method: 'POST',
         requestData: {},
-        responseData: result,
+        responseData: { ...result, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -760,11 +772,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/matching/iban/national-code',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -809,11 +822,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/matching/iban/national-code',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -873,11 +887,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/matching/iban/name',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -919,11 +934,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/matching/iban/name',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -981,11 +997,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/matching/card/name',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -1027,11 +1044,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/matching/card/name',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -1096,11 +1114,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/matching/account/name',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -1145,11 +1164,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/matching/account/name',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -1215,11 +1235,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/matching/card/national-code',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -1264,11 +1285,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/matching/card/national-code',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -1335,11 +1357,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/matching/mobile/national-code',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -1381,11 +1404,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/matching/mobile/national-code',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -1448,11 +1472,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/postal/inquiry',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -1493,11 +1518,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/postal/inquiry',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -1562,11 +1588,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/identity/similarity',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -1625,11 +1652,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/identity/similarity',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -1677,11 +1705,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/report/balance',
         method: 'GET',
         requestData: { yearMonthDay },
-        responseData: result,
+        responseData: { ...result, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
@@ -1747,11 +1776,12 @@ export class accountService implements OnModuleInit {
           endpoint: '/api/identity/inquiry',
           method: 'POST',
           requestData: dto,
-          responseData,
+          responseData: { ...responseData, cached: true },
           success: true,
           ipAddress,
           userAgent,
           cost: commission, // Commission was deducted
+          typeRequest: 'local',
         });
         
         return {
@@ -1790,11 +1820,12 @@ export class accountService implements OnModuleInit {
         endpoint: '/api/identity/inquiry',
         method: 'POST',
         requestData: dto,
-        responseData,
+        responseData: { ...responseData, cached: false },
         success: true,
         ipAddress,
         userAgent,
         cost: commission,
+        typeRequest: 'jibit',
       });
 
       return {
