@@ -5,6 +5,7 @@ import { AdminService } from './admin.service';
 import { User, UserSchema } from '../auth/schemas/user.schema';
 import { Setting, SettingSchema } from '../schema/setting.schema';
 import { RequestLog, RequestLogSchema } from '../schema/request-log.schema';
+import { ProviderService, ProviderServiceSchema } from '../schema/provider-service.schema';
 import { AuthModule } from '../auth/auth.module';
 
 @Module({
@@ -13,6 +14,7 @@ import { AuthModule } from '../auth/auth.module';
       { name: User.name, schema: UserSchema },
       { name: Setting.name, schema: SettingSchema },
       { name: RequestLog.name, schema: RequestLogSchema },
+      { name: ProviderService.name, schema: ProviderServiceSchema },
     ]),
     AuthModule,
   ],

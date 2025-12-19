@@ -29,9 +29,12 @@ export class RequestLog extends Document {
 
   @Prop()
   userAgent?: string;
+  
+  @Prop()
+  typeRequest: string;
 
   @Prop({ default: 0 })
-  cost?: number; // Cost in wallet units
+  cost?: number; 
 }
 
 export const RequestLogSchema = SchemaFactory.createForClass(RequestLog);

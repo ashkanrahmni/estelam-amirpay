@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>{{title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/assets/images/favicon.ico">
+    
+    <!-- DataTables -->
+    <link href="/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    
+    <!-- Bootstrap Css -->
+    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <!-- Font Vazir-->
+    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
+    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+</head>
+
+<body data-sidebar="dark">
+<div id="layout-wrapper">
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <div class="navbar-brand-box">
+                    <a href="/dashboard" class="logo logo-dark">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                    <a href="/dashboard" class="logo logo-light">
+                        <span class="logo-sm"><img style="width: 100px; height: 100px;" src="/images/ap.png" alt="" height="22"></span>
+                        <span class="logo-lg"><img style="width: 100px; height: 100px;" src="/images/ap.png" alt="" height="18"></span>
+                    </a>
+                </div>
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+            </div>
+            <div class="d-flex">
+                <div class="dropdown d-inline-block">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="vertical-menu">
+        <div data-simplebar class="h-100">
+            <div id="sidebar-menu">
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">پیشخوان</li>
+                    {{#if (eq role 'admin')}}
+                    <li>
+                        <a href="/admin/users" class="waves-effect">
+                            <i class="mdi mdi-account-group"></i>
+                            <span>لیست کاربران</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/requests" class="waves-effect">
+                            <i class="mdi mdi-chart-line"></i>
+                            <span>تعداد درخواست ها کلی</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/services" class="waves-effect">
+                            <i class="mdi mdi-link"></i>
+                            <span>لیست سرویس ها</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/settings" class="waves-effect">
+                            <i class="mdi mdi-cog"></i>
+                            <span>تنظیمات</span>
+                        </a>
+                    </li>
+                    {{/if}}
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="page-title-box">
+                            <h4>لیست سرویس ها</h4>
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
+                                <li class="breadcrumb-item active">لیست سرویس ها</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                {{#if success}}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{success}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {{/if}}
+                {{#if error}}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{error}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {{/if}}
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <div>
+                                        <h4 class="card-title mb-0">مدیریت سرویس های ارائه دهنده</h4>
+                                        <p class="card-title-desc mb-0">مدیریت و مشاهده سرویس های ارائه دهنده API</p>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createServiceModal">
+                                        <i class="mdi mdi-plus"></i> افزودن سرویس جدید
+                                    </button>
+                                </div>
+
+                                <table id="datatable-services" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                    <thead>
+                                    <tr>
+                                        <th>آیکون</th>
+                                        <th>نام</th>
+                                        <th>وضعیت</th>
+                                        <th>توضیحات</th>
+                                        <th>تاریخ ایجاد</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {{#each services}}
+                                    <tr>
+                                        <td>
+                                            {{#if this.icon}}
+                                                <img src="{{this.icon}}" alt="{{this.name}}" style="width: 32px; height: 32px; object-fit: contain;" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dominant-baseline=\'middle\' font-size=\'20\'%3E?%3C/text%3E%3C/svg%3E';">
+                                            {{else}}
+                                                <i class="mdi mdi-server" style="font-size: 24px;"></i>
+                                            {{/if}}
+                                        </td>
+                                        <td><strong>{{this.name}}</strong></td>
+                                        <td>
+                                            {{#if this.status}}
+                                                <span class="badge bg-success">فعال</span>
+                                            {{else}}
+                                                <span class="badge bg-danger">غیرفعال</span>
+                                            {{/if}}
+                                        </td>
+                                        <td>{{#if this.description}}{{this.description}}{{else}}-{{/if}}</td>
+                                        <td>{{#if this.createdAt}}{{this.createdAt}}{{else}}-{{/if}}</td>
+                                    </tr>
+                                    {{/each}}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12">
+                        © <script>document.write(new Date().getFullYear())</script> ادمین استعلام
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div class="rightbar-overlay"></div>
+
+<!-- Modal for Create Service -->
+<div class="modal fade" id="createServiceModal" tabindex="-1" aria-labelledby="createServiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createServiceModalLabel">افزودن سرویس جدید</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/admin/services" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">نام سرویس <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="icon" class="form-label">آدرس تصویر آیکون <span class="text-danger">*</span></label>
+                        <input type="url" class="form-control" id="icon" name="icon" placeholder="مثال: https://example.com/icon.png" required>
+                        <small class="form-text text-muted">آدرس کامل تصویر از اینترنت</small>
+                        <div class="mt-2">
+                            <img id="iconPreview" src="" alt="Preview" style="max-width: 64px; max-height: 64px; display: none; margin-top: 10px; border: 1px solid #ddd; padding: 5px; border-radius: 4px;">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">توضیحات</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="endpoint" class="form-label">Endpoint</label>
+                        <input type="text" class="form-control" id="endpoint" name="endpoint" placeholder="مثال: https://api.example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="apiKey" class="form-label">API Key</label>
+                        <input type="text" class="form-control" id="apiKey" name="apiKey">
+                    </div>
+                    <div class="mb-3">
+                        <label for="apiSecret" class="form-label">API Secret</label>
+                        <input type="password" class="form-control" id="apiSecret" name="apiSecret">
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="status" name="status" value="true" checked>
+                            <label class="form-check-label" for="status">وضعیت فعال</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+                    <button type="submit" class="btn btn-primary">ایجاد سرویس</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="/assets/libs/jquery/jquery.min.js"></script>
+<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="/assets/libs/simplebar/simplebar.min.js"></script>
+<script src="/assets/libs/node-waves/waves.min.js"></script>
+<script src="/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+<script src="/assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+<script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $('#datatable-services').DataTable({
+        language: {
+            url: '//cdn.datatables.net/plug-ins/1.11.5/i18n/Persian.json'
+        },
+        order: [[4, 'desc']],
+        responsive: true
+    });
+
+    // Preview icon image
+    $('#icon').on('input', function() {
+        const iconUrl = $(this).val();
+        const preview = $('#iconPreview');
+        
+        if (iconUrl && iconUrl.startsWith('http')) {
+            preview.attr('src', iconUrl);
+            preview.show();
+        } else {
+            preview.hide();
+        }
+    });
+});
+</script>
+
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
+

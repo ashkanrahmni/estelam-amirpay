@@ -75,6 +75,12 @@
                         </a>
                     </li>
                     <li>
+                        <a href="/admin/services" class="waves-effect">
+                            <i class="mdi mdi-link"></i>
+                            <span>لیست سرویس ها</span>
+                        </a>
+                    </li>
+                    <li>
                         <a href="/admin/settings" class="waves-effect">
                             <i class="mdi mdi-cog"></i>
                             <span>تنظیمات</span>
@@ -197,6 +203,7 @@
                                         <th>هزینه</th>
                                         <th>تاریخ</th>
                                         <th>اطلاعات درخواست</th>
+                                        <th>نوع ثبت اطلاعات</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -219,6 +226,21 @@
                                                 </button>
                                             {{else}}
                                                 <span class="text-muted">-</span>
+                                            {{/if}}
+                                        </td>
+                                        <td>
+                                            {{#if this.typeRequest}}
+                                                {{#if (eq this.typeRequest 'local')}}
+                                                    <span class="badge bg-info">local</span>
+                                                {{else if (eq this.typeRequest 'jibit')}}
+                                                    <span class="badge bg-warning">jibit</span>
+                                                {{else}}
+                                                    <span class="badge bg-secondary">{{this.typeRequest}}</span>
+                                                {{/if}}
+                                            {{else if this.responseData.cached}}
+                                                <span class="badge bg-info">local</span>
+                                            {{else}}
+                                                <span class="badge bg-warning">jibit</span>
                                             {{/if}}
                                         </td>
                                     </tr>

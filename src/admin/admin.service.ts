@@ -4,6 +4,7 @@ import { Model } from 'mongoose';
 import { User } from '../auth/schemas/user.schema';
 import { Setting } from '../schema/setting.schema';
 import { RequestLog } from '../schema/request-log.schema';
+import { ProviderService } from '../schema/provider-service.schema';
 
 @Injectable()
 export class AdminService {
@@ -11,6 +12,7 @@ export class AdminService {
     @InjectModel(User.name) private readonly userModel: Model<User>,
     @InjectModel(Setting.name) private readonly settingModel: Model<Setting>,
     @InjectModel(RequestLog.name) private readonly requestLogModel: Model<RequestLog>,
+    @InjectModel(ProviderService.name) private readonly providerServiceModel: Model<ProviderService>,
   ) {}
 
   async getSettings(): Promise<any> {
@@ -18,23 +20,20 @@ export class AdminService {
     if (!settings) {
       settings = await this.settingModel.create({
         commission: 0,
-        email: 'support@amirpay.top',
-        phone: 'support@amirpay.top',
+        email: 'info@amirpay.top',
+        phone: 'info@amirpay.top',
         address: 'Tehran, Iran',
         privactPolicy: '',
         termsOfService: '',
       });
-      // Convert to plain object if it's a Mongoose document
       settings = settings.toObject ? settings.toObject() : settings;
     }
-    // Ensure it's a plain object (not a Mongoose document)
     return settings;
   }
 
   async updateSettings(settingsData: any): Promise<Setting> {
     let settings = await this.settingModel.findOne();
     
-    // Ensure all required fields have default values
     const updateData: any = {
       commission: settingsData.commission ?? 0,
       email: settingsData.email ?? 'support@amirpay.top',
@@ -82,7 +81,6 @@ export class AdminService {
       .lean()
       .exec();
     
-    // Populate user information manually and format dates
     const requestsWithUsers = await Promise.all(
       requests.map(async (request: any) => {
         const user = await this.userModel.findById(request.userId).select('username email').lean();
@@ -92,6 +90,8 @@ export class AdminService {
           userId: user || { _id: request.userId, username: 'Unknown', email: '' },
           createdAt,
           requestData: request.requestData || {},
+          responseData: request.responseData || {},
+          typeRequest: request.typeRequest || null,
         };
       })
     );
@@ -120,6 +120,38 @@ export class AdminService {
       totalCost: totalCost[0]?.total || 0,
       requestsByEndpoint,
     };
+  }
+
+  async getAllProviderServices(): Promise<any[]> {
+    return this.providerServiceModel.find().lean().exec();
+  }
+
+  async getProviderServiceById(id: string): Promise<any> {
+    const service = await this.providerServiceModel.findById(id).lean().exec();
+    if (!service) {
+      throw new Error('سرویس یافت نشد');
+    }
+    return service;
+  }
+
+  async createProviderService(serviceData: any): Promise<ProviderService> {
+    return this.providerServiceModel.create(serviceData);
+  }
+
+  async updateProviderService(id: string, serviceData: any): Promise<ProviderService> {
+    const service = await this.providerServiceModel.findById(id);
+    if (!service) {
+      throw new Error('سرویس یافت نشد');
+    }
+    Object.assign(service, serviceData);
+    return service.save();
+  }
+
+  async deleteProviderService(id: string): Promise<void> {
+    const result = await this.providerServiceModel.findByIdAndDelete(id);
+    if (!result) {
+      throw new Error('سرویس یافت نشد');
+    }
   }
 }
 

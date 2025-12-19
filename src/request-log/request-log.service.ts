@@ -14,6 +14,7 @@ export interface SaveRequestLogOptions {
   ipAddress?: string;
   userAgent?: string;
   cost?: number;
+  typeRequest?: string;
 }
 
 @Injectable()
@@ -29,7 +30,15 @@ export class RequestLogService {
 
   async saveRequest(options: SaveRequestLogOptions): Promise<void> {
     try {
-      // Save the new log
+      let typeRequest = options.typeRequest;
+      if (!typeRequest) {
+        if (options.responseData && options.responseData.cached === true) {
+          typeRequest = 'local';
+        } else {
+          typeRequest = 'jibit';
+        }
+      }
+      
       await this.requestLogModel.create({
         userId: options.userId,
         endpoint: options.endpoint,
@@ -41,6 +50,7 @@ export class RequestLogService {
         ipAddress: options.ipAddress,
         userAgent: options.userAgent,
         cost: options.cost || 0,
+        typeRequest: typeRequest,
       });
 
       this.cleanupOldLogs(options.userId).catch((error) => {

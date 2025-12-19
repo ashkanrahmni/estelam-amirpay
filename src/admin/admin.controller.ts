@@ -152,5 +152,46 @@ export class AdminController {
       );
     }
   }
+
+  @Get('services')
+  async getServices(@Res() res: Response, @Request() req: any) {
+    try {
+      const services = await this.adminService.getAllProviderServices();
+      const user = req.user;
+      const success = req.query.success;
+      const error = req.query.error;
+      
+      res.render('admin-services', {
+        title: 'لیست سرویس ها - پنل مدیریت',
+        user,
+        role: user?.role || 'admin',
+        services,
+        success,
+        error,
+      });
+    } catch (error: any) {
+      throw new HttpException(
+        error.message || 'خطا در دریافت لیست سرویس ها',
+        HttpStatus.INTERNAL_SERVER_ERROR
+      );
+    }
+  }
+
+  @Post('services')
+  async createService(@Body() serviceData: any, @Res() res: Response) {
+    try {
+      // Convert checkbox value "on" to boolean
+      if (serviceData.status === 'on' || serviceData.status === 'true' || serviceData.status === true) {
+        serviceData.status = true;
+      } else {
+        serviceData.status = false;
+      }
+      
+      await this.adminService.createProviderService(serviceData);
+      res.redirect('/admin/services?success=سرویس با موفقیت ایجاد شد');
+    } catch (error: any) {
+      res.redirect(`/admin/services?error=${encodeURIComponent(error.message || 'خطا در ایجاد سرویس')}`);
+    }
+  }
 }
 

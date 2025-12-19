@@ -4,14 +4,14 @@ import * as bcrypt from 'bcryptjs';
 
 @Schema({ timestamps: true })
 export class User extends Document {
-  @Prop({ required: true, unique: true })
+  @Prop({ required: true, unique: true ,trim: true ,lowercase: true})
   username: string;
 
   @Prop({ required: true, unique: true })
   phone: string;
 
-  @Prop()
-  email?: string;
+  @Prop({ required: true, unique: true })
+  email: string;
 
   @Prop({ required: true })
   password: string;

@@ -39,6 +39,8 @@ export class RequestsService {
           : '',
         endpointName: this.getEndpointName(log.endpoint),
         requestData: log.requestData || {},
+        responseData: log.responseData || {},
+        typeRequest: log.typeRequest || null,
       })),
       total,
       page,
