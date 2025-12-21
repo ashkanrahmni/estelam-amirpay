@@ -1,284 +1,364 @@
-<!doctype html>
-<html lang="en" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="utf-8" />
-    <title>{{title}}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="/assets/images/favicon.ico">
-    
-    <!-- DataTables -->
-    <link href="/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="/assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    
-    <!-- Bootstrap Css -->
-    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
-    <!-- Icons Css -->
-    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
-    <!-- App Css-->
-    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
-    <!-- Font Vazir-->
-    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
-    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>لیست سرویس ها | امیر پی</title>
+	<!-- Tailwind CSS CDN -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<!-- DataTables CSS -->
+	<link href="/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+	<link href="/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+	<!-- Bootstrap CSS for Modal -->
+	<link href="/assets/css/bootstrap-rtl.min.css" rel="stylesheet" type="text/css" />
+	<!-- Bootstrap JS for Modal -->
+	<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<link rel="icon" type="image/png" sizes="56x56" href="/images/fav-icon/icon.png">
 </head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-50">
+	<div class="min-h-screen flex">
+		<!-- Sidebar (Right) -->
+		<div class="w-80 bg-white border-l border-gray-200 flex flex-col shadow-xl">
+			<!-- Brand and Logo -->
+			<div class="p-6 border-b border-gray-200">
+				<div class="flex items-center gap-3 mb-2">
+					<div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center relative">
+						<span class="text-white font-bold text-xl">AP</span>
+						<div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+					</div>
+					<div>
+						<div class="font-bold text-gray-900">AmirPay | امیرپی</div>
+						<div class="text-xs text-gray-500 uppercase">امیر سلیمانی خوش اومدی</div>
+					</div>
+				</div>
+			</div>
 
-<body data-sidebar="dark">
-<div id="layout-wrapper">
-    <header id="page-topbar">
-        <div class="navbar-header">
-            <div class="d-flex">
-                <div class="navbar-brand-box">
-                    <a href="/dashboard" class="logo logo-dark">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                    <a href="/dashboard" class="logo logo-light">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px;" src="/images/ap.png" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px;" src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                </div>
-                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
-                    <i class="mdi mdi-menu"></i>
-                </button>
-            </div>
-            <div class="d-flex">
-                <div class="dropdown d-inline-block">
-                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    
-    <div class="vertical-menu">
-        <div data-simplebar class="h-100">
-            <div id="sidebar-menu">
-                <ul class="metismenu list-unstyled" id="side-menu">
-                    <li class="menu-title">پیشخوان</li>
-                    {{#if (eq role 'admin')}}
-                    <li>
-                        <a href="/admin/users" class="waves-effect">
-                            <i class="mdi mdi-account-group"></i>
-                            <span>لیست کاربران</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/requests" class="waves-effect">
-                            <i class="mdi mdi-chart-line"></i>
-                            <span>تعداد درخواست ها کلی</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/services" class="waves-effect">
-                            <i class="mdi mdi-link"></i>
-                            <span>لیست سرویس ها</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/settings" class="waves-effect">
-                            <i class="mdi mdi-cog"></i>
-                            <span>تنظیمات</span>
-                        </a>
-                    </li>
-                    {{/if}}
-                </ul>
-            </div>
-        </div>
-    </div>
-    
-    <div class="main-content">
-        <div class="page-content">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="page-title-box">
-                            <h4>لیست سرویس ها</h4>
-                            <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
-                                <li class="breadcrumb-item active">لیست سرویس ها</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
+			<!-- Navigation Menu -->
+			<nav class="flex-1 p-4 overflow-y-auto">
+				<ul class="space-y-2">
+					<li class="mb-4">
+						<div class="text-xs font-semibold text-gray-500 uppercase px-4 mb-2">پیشخوان</div>
+					</li>
+					{{#if (eq role 'admin')}}
+					<li>
+						<a href="/dashboard" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+							</svg>
+							صفحه اصلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/users" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+							</svg>
+							لیست کاربران
+						</a>
+					</li>
+					<li>
+						<a href="/admin/requests" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+							</svg>
+							تعداد درخواست ها کلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/services" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+							</svg>
+							لیست سرویس ها
+						</a>
+					</li>
+					<li>
+						<a href="/admin/settings" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+							</svg>
+							تنظیمات
+						</a>
+					</li>
+					{{/if}}
+				</ul>
+			</nav>
 
-                {{#if success}}
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{success}}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-                {{/if}}
-                {{#if error}}
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{error}}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-                {{/if}}
+			<!-- Action Icons -->
+			<div class="p-4 border-t border-gray-200">
+				<div class="flex gap-2 mb-4">
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+						</svg>
+					</button>
+				</div>
+			</div>
 
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <div>
-                                        <h4 class="card-title mb-0">مدیریت سرویس های ارائه دهنده</h4>
-                                        <p class="card-title-desc mb-0">مدیریت و مشاهده سرویس های ارائه دهنده API</p>
-                                    </div>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createServiceModal">
-                                        <i class="mdi mdi-plus"></i> افزودن سرویس جدید
-                                    </button>
-                                </div>
+			<!-- Footer -->
+			<div class="p-4 border-t border-gray-200 mt-auto">
+				<div class="flex items-center gap-2 mb-2">
+					<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+					</svg>
+					<span class="text-sm font-semibold text-gray-900">AmirPay | امیرپی</span>
+				</div>
+				<p class="text-xs text-gray-500 mb-1">© 1404 تمامی حقوق برای امیرپی بر محفوظ است</p>
+			</div>
+		</div>
 
-                                <table id="datatable-services" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
-                                    <thead>
-                                    <tr>
-                                        <th>آیکون</th>
-                                        <th>نام</th>
-                                        <th>وضعیت</th>
-                                        <th>توضیحات</th>
-                                        <th>تاریخ ایجاد</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    {{#each services}}
-                                    <tr>
-                                        <td>
-                                            {{#if this.icon}}
-                                                <img src="{{this.icon}}" alt="{{this.name}}" style="width: 32px; height: 32px; object-fit: contain;" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dominant-baseline=\'middle\' font-size=\'20\'%3E?%3C/text%3E%3C/svg%3E';">
-                                            {{else}}
-                                                <i class="mdi mdi-server" style="font-size: 24px;"></i>
-                                            {{/if}}
-                                        </td>
-                                        <td><strong>{{this.name}}</strong></td>
-                                        <td>
-                                            {{#if this.status}}
-                                                <span class="badge bg-success">فعال</span>
-                                            {{else}}
-                                                <span class="badge bg-danger">غیرفعال</span>
-                                            {{/if}}
-                                        </td>
-                                        <td>{{#if this.description}}{{this.description}}{{else}}-{{/if}}</td>
-                                        <td>{{#if this.createdAt}}{{this.createdAt}}{{else}}-{{/if}}</td>
-                                    </tr>
-                                    {{/each}}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <footer class="footer">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-12">
-                        © <script>document.write(new Date().getFullYear())</script> ادمین استعلام
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </div>
-</div>
+		<!-- Main Content Area (Left) -->
+		<div class="flex-1 flex flex-col overflow-hidden">
+			<!-- Header -->
+			<header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+				<div>
+					<div class="flex items-center gap-4 mb-2">
+						<h1 class="text-2xl font-bold text-gray-900">لیست سرویس ها</h1>
+						<div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+							</svg>
+						</div>
+					</div>
+					<p class="text-sm text-gray-600">مدیریت و مشاهده سرویس های ارائه دهنده API</p>
+				</div>
+				<div class="flex items-center gap-4">
+					<!-- Search -->
+					<div class="relative hidden lg:block">
+						<input type="text" placeholder="جستجو..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none w-64">
+						<svg class="w-5 h-5 text-gray-400 absolute right-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+						</svg>
+					</div>
+					<!-- User Menu -->
+					<div class="relative">
+						<button class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+							<div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+								{{#if role}}{{substring role 0 1}}{{else}}U{{/if}}
+							</div>
+						</button>
+					</div>
+				</div>
+			</header>
 
-<div class="rightbar-overlay"></div>
+			<!-- Main Content -->
+			<main class="flex-1 overflow-y-auto p-8 relative">
+				<!-- Background Graphics -->
+				<div class="absolute inset-0 opacity-5 pointer-events-none">
+					<svg class="absolute top-20 left-20 w-32 h-32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M50 20L70 40L50 50L30 40L50 20Z" fill="#3B82F6"/>
+						<path d="M30 40L50 50L30 60L10 50L30 40Z" fill="#60A5FA"/>
+					</svg>
+				</div>
 
-<!-- Modal for Create Service -->
-<div class="modal fade" id="createServiceModal" tabindex="-1" aria-labelledby="createServiceModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="createServiceModalLabel">افزودن سرویس جدید</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form action="/admin/services" method="POST">
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">نام سرویس <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="name" name="name" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="icon" class="form-label">آدرس تصویر آیکون <span class="text-danger">*</span></label>
-                        <input type="url" class="form-control" id="icon" name="icon" placeholder="مثال: https://example.com/icon.png" required>
-                        <small class="form-text text-muted">آدرس کامل تصویر از اینترنت</small>
-                        <div class="mt-2">
-                            <img id="iconPreview" src="" alt="Preview" style="max-width: 64px; max-height: 64px; display: none; margin-top: 10px; border: 1px solid #ddd; padding: 5px; border-radius: 4px;">
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="description" class="form-label">توضیحات</label>
-                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label for="endpoint" class="form-label">Endpoint</label>
-                        <input type="text" class="form-control" id="endpoint" name="endpoint" placeholder="مثال: https://api.example.com">
-                    </div>
-                    <div class="mb-3">
-                        <label for="apiKey" class="form-label">API Key</label>
-                        <input type="text" class="form-control" id="apiKey" name="apiKey">
-                    </div>
-                    <div class="mb-3">
-                        <label for="apiSecret" class="form-label">API Secret</label>
-                        <input type="password" class="form-control" id="apiSecret" name="apiSecret">
-                    </div>
-                    <div class="mb-3">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="status" name="status" value="true" checked>
-                            <label class="form-check-label" for="status">وضعیت فعال</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
-                    <button type="submit" class="btn btn-primary">ایجاد سرویس</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+				<div class="relative z-10">
+					<!-- Alerts -->
+					{{#if success}}
+					<div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+						<div class="flex items-center justify-between">
+							<p class="text-green-800 text-sm">{{success}}</p>
+							<button onclick="this.parentElement.parentElement.remove()" class="text-green-600 hover:text-green-800">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					{{/if}}
 
-<script src="/assets/libs/jquery/jquery.min.js"></script>
-<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
-<script src="/assets/libs/simplebar/simplebar.min.js"></script>
-<script src="/assets/libs/node-waves/waves.min.js"></script>
-<script src="/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
-<script src="/assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
-<script src="/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
-<script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+					{{#if error}}
+					<div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+						<div class="flex items-center justify-between">
+							<p class="text-red-800 text-sm">{{error}}</p>
+							<button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					{{/if}}
 
-<script>
-$(document).ready(function() {
-    $('#datatable-services').DataTable({
-        language: {
-            url: '//cdn.datatables.net/plug-ins/1.11.5/i18n/Persian.json'
-        },
-        order: [[4, 'desc']],
-        responsive: true
-    });
+					<!-- Services Table Card -->
+					<div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+						<div class="p-6 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+							<div>
+								<h2 class="text-xl font-bold text-gray-900">مدیریت سرویس های ارائه دهنده</h2>
+								<p class="text-sm text-gray-600 mt-1">مدیریت و مشاهده سرویس های ارائه دهنده API</p>
+							</div>
+							<button type="button" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2" data-bs-toggle="modal" data-bs-target="#createServiceModal">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+								</svg>
+								افزودن سرویس جدید
+							</button>
+						</div>
+						<div class="overflow-x-auto">
+							<table id="datatable-services" class="w-full">
+								<thead>
+									<tr class="bg-gradient-to-r from-gray-50 to-gray-100 border-b-2 border-gray-300">
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">تاریخ ایجاد</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">توضیحات</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">وضعیت</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">نام</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider">آیکون</th>
+									</tr>
+								</thead>
+								<tbody class="bg-white divide-y divide-gray-200">
+									{{#each services}}
+									<tr class="hover:bg-blue-50 transition-colors border-b border-gray-100">
+										<td class="px-5 py-4 whitespace-nowrap text-sm text-gray-600 border-l border-gray-200">{{#if this.createdAt}}{{this.createdAt}}{{else}}<span class="text-gray-400">-</span>{{/if}}</td>
+										<td class="px-5 py-4 text-sm text-gray-700 border-l border-gray-200">{{#if this.description}}{{this.description}}{{else}}<span class="text-gray-400">-</span>{{/if}}</td>
+										<td class="px-5 py-4 whitespace-nowrap border-l border-gray-200">
+											{{#if this.status}}
+												<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-green-50 text-green-700 border border-green-300 shadow-sm">فعال</span>
+											{{else}}
+												<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-red-50 text-red-700 border border-red-300 shadow-sm">غیرفعال</span>
+											{{/if}}
+										</td>
+										<td class="px-5 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 border-l border-gray-200">{{this.name}}</td>
+										<td class="px-5 py-4 whitespace-nowrap">
+											{{#if this.icon}}
+												<img src="{{this.icon}}" alt="{{this.name}}" class="w-10 h-10 object-contain rounded-lg border border-gray-200 p-1 shadow-sm" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dominant-baseline=\'middle\' font-size=\'20\'%3E?%3C/text%3E%3C/svg%3E';">
+											{{else}}
+												<div class="w-10 h-10 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center shadow-sm">
+													<svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+														<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+													</svg>
+												</div>
+											{{/if}}
+										</td>
+									</tr>
+									{{/each}}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
 
-    // Preview icon image
-    $('#icon').on('input', function() {
-        const iconUrl = $(this).val();
-        const preview = $('#iconPreview');
-        
-        if (iconUrl && iconUrl.startsWith('http')) {
-            preview.attr('src', iconUrl);
-            preview.show();
-        } else {
-            preview.hide();
-        }
-    });
-});
-</script>
+	<!-- Modal for Create Service -->
+	<div class="modal fade" id="createServiceModal" tabindex="-1" aria-labelledby="createServiceModalLabel" aria-hidden="true" style="z-index: 1055;">
+		<div class="modal-dialog modal-dialog-centered modal-lg" style="z-index: 1056;">
+			<div class="modal-content bg-white rounded-2xl shadow-2xl border-0" style="z-index: 1057;">
+				<div class="modal-header p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-gray-50 rounded-t-2xl flex items-center justify-between">
+					<div class="flex items-center gap-3">
+						<div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+							</svg>
+						</div>
+						<h5 class="modal-title text-xl font-bold text-gray-900" id="createServiceModalLabel">افزودن سرویس جدید</h5>
+					</div>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<form action="/admin/services" method="POST">
+					<div class="modal-body p-6 space-y-4">
+						<div>
+							<label for="name" class="block text-sm font-medium text-gray-700 mb-2">نام سرویس <span class="text-red-500">*</span></label>
+							<input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" id="name" name="name" required>
+						</div>
+						<div>
+							<label for="icon" class="block text-sm font-medium text-gray-700 mb-2">آدرس تصویر آیکون <span class="text-red-500">*</span></label>
+							<input type="url" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" id="icon" name="icon" placeholder="مثال: https://example.com/icon.png" required>
+							<small class="text-gray-500 text-xs mt-1 block">آدرس کامل تصویر از اینترنت</small>
+							<div class="mt-2">
+								<img id="iconPreview" src="" alt="Preview" class="max-w-16 max-h-16 hidden mt-2 border border-gray-300 p-1 rounded">
+							</div>
+						</div>
+						<div>
+							<label for="description" class="block text-sm font-medium text-gray-700 mb-2">توضیحات</label>
+							<textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" id="description" name="description" rows="3"></textarea>
+						</div>
+						<div>
+							<label for="endpoint" class="block text-sm font-medium text-gray-700 mb-2">Endpoint</label>
+							<input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" id="endpoint" name="endpoint" placeholder="مثال: https://api.example.com">
+						</div>
+						<div>
+							<label for="apiKey" class="block text-sm font-medium text-gray-700 mb-2">API Key</label>
+							<input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" id="apiKey" name="apiKey">
+						</div>
+						<div>
+							<label for="apiSecret" class="block text-sm font-medium text-gray-700 mb-2">API Secret</label>
+							<input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" id="apiSecret" name="apiSecret">
+						</div>
+						<div>
+							<div class="flex items-center gap-2">
+								<input type="checkbox" id="status" name="status" value="true" checked class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+								<label for="status" class="text-sm text-gray-700">وضعیت فعال</label>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer p-6 border-t border-gray-200 bg-gray-50 rounded-b-2xl flex items-center justify-end gap-3">
+						<button type="button" class="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium" data-bs-dismiss="modal">انصراف</button>
+						<button type="submit" class="px-6 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">ایجاد سرویس</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	
+	<style>
+	/* Ensure modal appears above everything */
+	.modal {
+		z-index: 1055 !important;
+	}
+	.modal-backdrop {
+		z-index: 1050 !important;
+		background-color: rgba(0, 0, 0, 0.5) !important;
+	}
+	.modal-dialog {
+		z-index: 1056 !important;
+	}
+	.modal-content {
+		z-index: 1057 !important;
+	}
+	</style>
 
-<script src="/assets/js/app.js"></script>
+	<!-- DataTables JS -->
+	<script src="/assets/libs/jquery/jquery.min.js"></script>
+	<script src="/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+	<script src="/assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+	<script src="/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+	<script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+	<script>
+	$(document).ready(function() {
+		$('#datatable-services').DataTable({
+			language: {
+				url: '//cdn.datatables.net/plug-ins/1.11.5/i18n/Persian.json'
+			},
+			order: [[0, 'desc']],
+			responsive: true
+		});
+
+		// Preview icon image
+		$('#icon').on('input', function() {
+			const iconUrl = $(this).val();
+			const preview = $('#iconPreview');
+			
+			if (iconUrl && iconUrl.startsWith('http')) {
+				preview.attr('src', iconUrl);
+				preview.removeClass('hidden').addClass('block');
+			} else {
+				preview.addClass('hidden').removeClass('block');
+			}
+		});
+	});
+	</script>
 </body>
 </html>
-

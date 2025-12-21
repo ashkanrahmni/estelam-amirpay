@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 	<meta charset="UTF-8">
 	<meta name="keywords" content="Digital marketing agency, Digital marketing company, Digital marketing services, sass, software company">
@@ -18,11 +18,29 @@
 	<meta name="theme-color" content="#2a2a2a">
 	<!-- Windows Phone -->
 	<meta name="msapplication-navbutton-color" content="#2a2a2a">
+
 	<!-- iOS Safari -->
 	<meta name="apple-mobile-web-app-status-bar-style" content="#2a2a2a">
 	<title>{{#if title}}{{title}}{{else}}سرویس استعلام امیر پی - API های استعلام و تطبیق اطلاعات{{/if}}</title>
 	<!-- Favicon -->
-	<link rel="icon" type="image/png" sizes="56x56" href="/images/fav-icon/icon.png">
+	<link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+	<link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+	<link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+	<link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+	<link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+	<link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+	<link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+	<link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+	<link rel="icon" type="image/png" sizes="192x192"  href="/android-icon-192x192.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/manifest.json">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+	<meta name="theme-color" content="#ffffff">
+	<script src="https://cdn.tailwindcss.com"></script>
 	<!-- Main style sheet -->
 	<link rel="stylesheet" type="text/css" href="/css/style.css">
 	<!-- responsive style sheet -->
@@ -44,6 +62,10 @@
 			{{> register}}
 		{{else if (eq body 'verify')}}
 			{{> verify}}
+		{{else if (eq body 'forgot-password')}}
+			{{> forgot-password}}
+		{{else if (eq body 'reset-password')}}
+			{{> reset-password}}
 		{{else if (eq body 'dashboard')}}
 			{{> dashboard}}
 		{{else if (eq body 'api-keys')}}

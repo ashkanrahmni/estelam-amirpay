@@ -1,345 +1,390 @@
-<!doctype html>
-<html lang="en" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="utf-8" />
-    <title>{{title}}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="/assets/images/favicon.ico">
-    
-    <!-- Bootstrap Css -->
-    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
-    <!-- Icons Css -->
-    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
-    <!-- App Css-->
-    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
-    <!-- Font Vazir-->
-    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
-    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>API Keys | امیر پی</title>
+	<!-- Tailwind CSS CDN -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="icon" type="image/png" sizes="56x56" href="/images/fav-icon/icon.png">
 </head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-50">
+	<div class="min-h-screen flex">
+		<!-- Sidebar (Right) -->
+		<div class="w-80 bg-white border-l border-gray-200 flex flex-col shadow-xl">
+			<!-- Brand and Logo -->
+			<div class="p-6 border-b border-gray-200">
+				<div class="flex items-center gap-3 mb-2">
+					<div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center relative">
+						<span class="text-white font-bold text-xl">AP</span>
+						<div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+					</div>
+					<div>
+						<div class="font-bold text-gray-900">AmirPay | امیرپی</div>
+						<div class="text-xs text-gray-500 uppercase">امیر سلیمانی خوش اومدی</div>
+					</div>
+				</div>
+			</div>
 
-<body data-sidebar="dark">
-<div id="layout-wrapper">
-    <header id="page-topbar">
-        <div class="navbar-header">
-            <div class="d-flex">
-                <div class="navbar-brand-box">
-                    <a href="/dashboard" class="logo logo-dark">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                    <a href="/dashboard" class="logo logo-light">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                </div>
-                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
-                    <i class="mdi mdi-menu"></i>
-                </button>
-            </div>
-            <div class="d-flex">
-                <div class="dropdown d-inline-block">
-                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <a class="dropdown-item" href="#"><i class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i> مشخصات</a>
-                        <a class="dropdown-item" href="#"><i class="mdi mdi-wallet font-size-17 text-muted align-middle me-1"></i> کیف پول من</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    
-    <div class="vertical-menu">
-        <div data-simplebar class="h-100">
-            <div id="sidebar-menu">
-                <ul class="metismenu list-unstyled" id="side-menu">
-                    <li class="menu-title">پیشخوان</li>
-                    <li>
-                        <a href="/dashboard" class="waves-effect">
-                            <i class="mdi mdi-view-dashboard"></i>
-                            <span>داشبورد</span>
-                        </a>
-                    </li>
-                    {{#if (eq role 'user')}}
-                    <li>
-                        <a href="/dashboard/api-keys" class="waves-effect">
-                            <i class="mdi mdi-key"></i>
-                            <span>لیست api key</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/dashboard/requests" class="waves-effect">
-                            <i class="mdi mdi-format-list-bulleted"></i>
-                            <span>لیست درخواست ها</span>
-                        </a>
-                    </li>
-                    {{/if}}
-                    {{#if (eq role 'admin')}}
-                    <li>
-                        <a href="/admin/users" class="waves-effect">
-                            <i class="mdi mdi-account-group"></i>
-                            <span>لیست کاربران</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/requests" class="waves-effect">
-                            <i class="mdi mdi-chart-line"></i>
-                            <span>تعداد درخواست ها کلی</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/services" class="waves-effect">
-                            <i class="mdi mdi-link"></i>
-                            <span>لیست سرویس ها</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/settings" class="waves-effect">
-                            <i class="mdi mdi-cog"></i>
-                            <span>تنظیمات</span>
-                        </a>
-                    </li>
-                    {{/if}}
-                </ul>
-            </div>
-        </div>
-    </div>
-    
-    <div class="main-content">
-        <div class="page-content">
-            <div class="container-fluid">
-                <!-- start page title -->
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="page-title-box">
-                            <h4>API Keys</h4>
-                            <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
-                                <li class="breadcrumb-item active">API Keys</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-                <!-- end page title -->
+			<!-- Navigation Menu -->
+			<nav class="flex-1 p-4 overflow-y-auto">
+				<ul class="space-y-2">
+					<li class="mb-4">
+						<div class="text-xs font-semibold text-gray-500 uppercase px-4 mb-2">پیشخوان</div>
+					</li>
+					<li>
+						<a href="/dashboard" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+							</svg>
+							صفحه اصلی
+						</a>
+					</li>
+					{{#if (eq role 'user')}}
+					<li>
+						<a href="/dashboard/api-keys" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+							</svg>
+							لیست API Key
+						</a>
+					</li>
+					<li>
+						<a href="/dashboard/requests" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+							</svg>
+							لیست درخواست ها
+						</a>
+					</li>
+					{{/if}}
+					{{#if (eq role 'admin')}}
+					<li>
+						<a href="/admin/users" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+							</svg>
+							لیست کاربران
+						</a>
+					</li>
+					<li>
+						<a href="/admin/requests" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+							</svg>
+							تعداد درخواست ها کلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/services" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+							</svg>
+							لیست سرویس ها
+						</a>
+					</li>
+					<li>
+						<a href="/admin/settings" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+							</svg>
+							تنظیمات
+						</a>
+					</li>
+					{{/if}}
+				</ul>
+			</nav>
 
-                {{#if error}}
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{error}}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-                {{/if}}
+			<!-- Action Icons -->
+			<div class="p-4 border-t border-gray-200">
+				<div class="flex gap-2 mb-4">
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+						</svg>
+					</button>
+				</div>
+			</div>
 
-                {{#if success}}
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{success}}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-                {{/if}}
+			<!-- Footer -->
+			<div class="p-4 border-t border-gray-200 mt-auto">
+				<div class="flex items-center gap-2 mb-2">
+					<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+					</svg>
+					<span class="text-sm font-semibold text-gray-900">AmirPay | امیرپی</span>
+				</div>
+				<p class="text-xs text-gray-500 mb-1">© 1404 تمامی حقوق برای امیرپی بر محفوظ است</p>
+			</div>
+		</div>
 
-                {{#if newToken}}
-                <div class="alert alert-info alert-dismissible fade show" role="alert">
-                    <h5>API Key جدید ایجاد شد!</h5>
-                    <p><strong>Token:</strong> <code id="newToken">{{newToken}}</code></p>
-                    <button type="button" class="btn btn-sm btn-primary" onclick="copyToClipboard('{{newToken}}')">
-                        <i class="mdi mdi-content-copy"></i> کپی Token
-                    </button>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    <div class="mt-2">
-                        <small class="text-muted">⚠️ این Token فقط یک بار نمایش داده می‌شود. لطفاً آن را در جای امنی ذخیره کنید.</small>
-                    </div>
-                </div>
-                {{/if}}
+		<!-- Main Content Area (Left) -->
+		<div class="flex-1 flex flex-col overflow-hidden">
+			<!-- Header -->
+			<header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+				<div>
+					<div class="flex items-center gap-4 mb-2">
+						<h1 class="text-2xl font-bold text-gray-900">API Keys</h1>
+						<div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+							</svg>
+						</div>
+					</div>
+					<p class="text-sm text-gray-600">مدیریت API Keys</p>
+				</div>
+				<div class="flex items-center gap-4">
+					<!-- Search -->
+					<div class="relative hidden lg:block">
+						<input type="text" placeholder="جستجو..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none w-64">
+						<svg class="w-5 h-5 text-gray-400 absolute right-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+						</svg>
+					</div>
+					<!-- User Menu -->
+					<div class="relative">
+						<button class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+							<div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+								{{#if role}}{{substring role 0 1}}{{else}}U{{/if}}
+							</div>
+						</button>
+					</div>
+				</div>
+			</header>
 
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <h4 class="card-title mb-0">مدیریت API Keys</h4>
-                                    <form method="POST" action="/dashboard/api-keys/generate" style="display: inline;">
-                                        <button type="submit" class="btn btn-primary waves-effect waves-light">
-                                            <i class="mdi mdi-plus-circle me-1"></i> دریافت توکن
-                                        </button>
-                                    </form>
-                                </div>
+			<!-- Main Content -->
+			<main class="flex-1 overflow-y-auto p-8 relative">
+				<!-- Background Graphics -->
+				<div class="absolute inset-0 opacity-5 pointer-events-none">
+					<svg class="absolute top-20 left-20 w-32 h-32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M50 20L70 40L50 50L30 40L50 20Z" fill="#3B82F6"/>
+						<path d="M30 40L50 50L30 60L10 50L30 40Z" fill="#60A5FA"/>
+					</svg>
+				</div>
 
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-striped mb-0">
-                                        <thead class="table-light">
-                                        <tr>
-                                            <th>نام</th>
-                                            <th>Token</th>
-                                            <th>وضعیت</th>
-                                            <th>تاریخ ایجاد</th>
-                                            <th>آخرین استفاده</th>
-                                            <th>خطا</th>
-                                            <th>عملیات</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        {{#if apiKeys}}
-                                            {{#each apiKeys}}
-                                            <tr>
-                                                <td>{{this.name}}</td>
-                                                <td>
-                                                    <div class="d-flex align-items-center gap-2">
-                                                        <code class="text-primary" id="token-display-{{this._id}}" style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block;">
-                                                            {{#if this.token}}
-                                                                {{#if (gt (length this.token) 50)}}
-                                                                    {{substring this.token 0 25}}...{{substring this.token (subtract (length this.token) 25) (length this.token)}}
-                                                                {{else}}
-                                                                    {{this.token}}
-                                                                {{/if}}
-                                                            {{/if}}
-                                                        </code>
-                                                        <button class="btn btn-sm btn-link p-0" onclick="copyToClipboard('{{this.token}}')" title="کپی Token">
-                                                            <i class="mdi mdi-content-copy"></i>
-                                                        </button>
-                                                        <button class="btn btn-sm btn-link p-0" onclick="toggleTokenDisplay('{{this._id}}', '{{this.token}}')" title="نمایش/مخفی کردن کامل Token">
-                                                            <i class="mdi mdi-eye" id="eye-icon-{{this._id}}"></i>
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    {{#if this.isActive}}
-                                                        <span class="badge bg-success">فعال</span>
-                                                    {{else}}
-                                                        <span class="badge bg-danger">غیرفعال</span>
-                                                    {{/if}}
-                                                </td>
-                                                <td>{{this.createdAt}}</td>
-                                                <td>
-                                                    {{#if this.lastUsedAt}}
-                                                        {{this.lastUsedAt}}
-                                                    {{else}}
-                                                        <span class="text-muted">استفاده نشده</span>
-                                                    {{/if}}
-                                                </td>
-                                                <td>
-                                                    {{#if this.error}}
-                                                        <span class="text-danger">{{this.error}}</span>
-                                                    {{else}}
-                                                        <span class="text-success">-</span>
-                                                    {{/if}}
-                                                </td>
-                                                <td>
-                                                    <form method="POST" action="/dashboard/api-keys/{{this._id}}/delete" style="display: inline;" onsubmit="return confirm('آیا از حذف این API Key اطمینان دارید؟');">
-                                                        <button type="submit" class="btn btn-sm btn-danger">
-                                                            <i class="mdi mdi-delete"></i> حذف
-                                                        </button>
-                                                    </form>
-                                                </td>
-                                            </tr>
-                                            {{/each}}
-                                        {{else}}
-                                            <tr>
-                                                <td colspan="7" class="text-center text-muted">
-                                                    هیچ API Key ای یافت نشد. برای ایجاد یک API Key جدید روی دکمه "دریافت توکن" کلیک کنید.
-                                                </td>
-                                            </tr>
-                                        {{/if}}
-                                        </tbody>
-                                    </table>
-                                </div>
+				<div class="relative z-10">
+					<!-- Alerts -->
+					{{#if error}}
+					<div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+						<div class="flex items-center justify-between">
+							<p class="text-red-800 text-sm">{{error}}</p>
+							<button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					{{/if}}
 
-            </div>
-        </div>
-    </div>
-</div>
-<!-- end row -->
+					{{#if success}}
+					<div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+						<div class="flex items-center justify-between">
+							<p class="text-green-800 text-sm">{{success}}</p>
+							<button onclick="this.parentElement.parentElement.remove()" class="text-green-600 hover:text-green-800">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					{{/if}}
 
-            </div>
-            <!-- container-fluid -->
-        </div>
-        <!-- End Page-content -->
+					{{#if newToken}}
+					<div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+						<div class="flex items-start justify-between mb-2">
+							<div>
+								<h5 class="text-lg font-semibold text-blue-900 mb-2">API Key جدید ایجاد شد!</h5>
+								<p class="text-blue-800 mb-2"><strong>Token:</strong> <code id="newToken" class="bg-blue-100 px-2 py-1 rounded">{{newToken}}</code></p>
+								<button type="button" onclick="copyToClipboard('{{newToken}}')" class="mt-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+									<svg class="w-4 h-4 inline-block ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+									</svg>
+									کپی Token
+								</button>
+							</div>
+							<button onclick="this.parentElement.parentElement.remove()" class="text-blue-600 hover:text-blue-800">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+						</div>
+						<small class="text-blue-700 text-xs">⚠️ این Token فقط یک بار نمایش داده می‌شود. لطفاً آن را در جای امنی ذخیره کنید.</small>
+					</div>
+					{{/if}}
 
-        <footer class="footer">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-12">
-                        © <script>document.write(new Date().getFullYear())</script> امیر پی <span class="d-none d-sm-inline-block"> - سرویس استعلام</span>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </div>
-    <!-- end main content-->
+					<!-- API Keys Card -->
+					<div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+						<div class="p-6 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+							<h2 class="text-xl font-bold text-gray-900">مدیریت API Keys</h2>
+							<form method="POST" action="/dashboard/api-keys/generate" style="display: inline;">
+								<button type="submit" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2">
+									<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+									</svg>
+									دریافت توکن
+								</button>
+							</form>
+						</div>
+						<div class="overflow-x-auto">
+							<table class="w-full border-collapse">
+								<thead>
+									<tr class="bg-gray-50 border-b border-gray-200">
+										<th class="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider border-l border-gray-200">نام</th>
+										<th class="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider border-l border-gray-200">Token</th>
+										<th class="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider border-l border-gray-200">وضعیت</th>
+										<th class="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider border-l border-gray-200">تاریخ ایجاد</th>
+										<th class="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider border-l border-gray-200">آخرین استفاده</th>
+										<th class="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider border-l border-gray-200">خطا</th>
+										<th class="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">عملیات</th>
+									</tr>
+								</thead>
+								<tbody class="bg-white">
+									{{#if apiKeys}}
+										{{#each apiKeys}}
+										<tr class="border-b border-gray-100 hover:bg-blue-50 transition-colors">
+											<td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 border-l border-gray-100">{{this.name}}</td>
+											<td class="px-4 py-3 whitespace-nowrap border-l border-gray-100">
+												<div class="flex items-center gap-2">
+													<code class="text-blue-600 text-sm font-mono bg-blue-50 px-2 py-1 rounded border border-blue-200" id="token-display-{{this._id}}" style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block;">
+														{{#if this.token}}
+															{{#if (gt (length this.token) 50)}}
+																{{substring this.token 0 25}}...{{substring this.token (subtract (length this.token) 25) (length this.token)}}
+															{{else}}
+																{{this.token}}
+															{{/if}}
+														{{/if}}
+													</code>
+													<button onclick="copyToClipboard('{{this.token}}')" title="کپی Token" class="text-blue-600 hover:text-blue-800 p-1 hover:bg-blue-100 rounded transition-colors">
+														<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+														</svg>
+													</button>
+													<button onclick="toggleTokenDisplay('{{this._id}}', '{{this.token}}')" title="نمایش/مخفی کردن کامل Token" class="text-gray-600 hover:text-gray-800 p-1 hover:bg-gray-100 rounded transition-colors">
+														<svg id="eye-icon-{{this._id}}" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+														</svg>
+													</button>
+												</div>
+											</td>
+											<td class="px-4 py-3 whitespace-nowrap border-l border-gray-100">
+												{{#if this.isActive}}
+													<span class="px-2.5 py-1 text-xs font-medium rounded-md bg-green-50 text-green-700 border border-green-200">فعال</span>
+												{{else}}
+													<span class="px-2.5 py-1 text-xs font-medium rounded-md bg-red-50 text-red-700 border border-red-200">غیرفعال</span>
+												{{/if}}
+											</td>
+											<td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600 border-l border-gray-100">{{this.createdAt}}</td>
+											<td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600 border-l border-gray-100">
+												{{#if this.lastUsedAt}}
+													{{this.lastUsedAt}}
+												{{else}}
+													<span class="text-gray-400">استفاده نشده</span>
+												{{/if}}
+											</td>
+											<td class="px-4 py-3 whitespace-nowrap text-sm border-l border-gray-100">
+												{{#if this.error}}
+													<span class="text-red-600 text-xs">{{this.error}}</span>
+												{{else}}
+													<span class="text-green-600">-</span>
+												{{/if}}
+											</td>
+											<td class="px-4 py-3 whitespace-nowrap text-sm">
+												<form method="POST" action="/dashboard/api-keys/{{this._id}}/delete" style="display: inline;" onsubmit="return confirm('آیا از حذف این API Key اطمینان دارید؟');">
+													<button type="submit" class="px-3 py-1.5 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors text-xs font-medium inline-flex items-center gap-1.5 shadow-sm">
+														<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+														</svg>
+														حذف
+													</button>
+												</form>
+											</td>
+										</tr>
+										{{/each}}
+									{{else}}
+										<tr>
+											<td colspan="7" class="px-6 py-12 text-center text-gray-500 border-l border-gray-100">
+												<svg class="w-12 h-12 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+													<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+												</svg>
+												هیچ API Key ای یافت نشد. برای ایجاد یک API Key جدید روی دکمه "دریافت توکن" کلیک کنید.
+											</td>
+										</tr>
+									{{/if}}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
 
-</div>
-<!-- END layout-wrapper -->
+	<script>
+	function copyToClipboard(text) {
+		navigator.clipboard.writeText(text).then(function() {
+			alert('Token کپی شد');
+		}, function(err) {
+			console.error('خطا در کپی کردن:', err);
+			const textArea = document.createElement('textarea');
+			textArea.value = text;
+			textArea.style.position = 'fixed';
+			textArea.style.left = '-999999px';
+			document.body.appendChild(textArea);
+			textArea.select();
+			try {
+				document.execCommand('copy');
+				alert('Token کپی شد');
+			} catch (err) {
+				console.error('خطا در کپی کردن:', err);
+			}
+			document.body.removeChild(textArea);
+		});
+	}
 
-<!-- JAVASCRIPT -->
-<script src="/assets/libs/jquery/jquery.min.js"></script>
-<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
-<script src="/assets/libs/simplebar/simplebar.min.js"></script>
-<script src="/assets/libs/node-waves/waves.min.js"></script>
-
-<!-- App js -->
-<script src="/assets/js/app.js"></script>
-
-<script>
-function copyToClipboard(text) {
-    navigator.clipboard.writeText(text).then(function() {
-        alert('Token کپی شد');
-    }, function(err) {
-        console.error('خطا در کپی کردن:', err);
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-999999px';
-        document.body.appendChild(textArea);
-        textArea.select();
-        try {
-            document.execCommand('copy');
-            alert('Token کپی شد');
-        } catch (err) {
-            console.error('خطا در کپی کردن:', err);
-        }
-        document.body.removeChild(textArea);
-    });
-}
-
-function toggleTokenDisplay(id, fullToken) {
-    const tokenElement = document.getElementById('token-display-' + id);
-    const eyeIcon = document.getElementById('eye-icon-' + id);
-    
-    if (tokenElement && eyeIcon && fullToken) {
-        const isTruncated = tokenElement.textContent.includes('...') || tokenElement.style.maxWidth === '300px';
-        
-        if (isTruncated) {
-            // Show full token
-            tokenElement.textContent = fullToken;
-            tokenElement.style.maxWidth = 'none';
-            tokenElement.style.overflow = 'visible';
-            tokenElement.style.textOverflow = 'unset';
-            tokenElement.style.whiteSpace = 'normal';
-            tokenElement.style.wordBreak = 'break-all';
-            eyeIcon.classList.remove('mdi-eye');
-            eyeIcon.classList.add('mdi-eye-off');
-        } else {
-            // Show truncated token
-            if (fullToken.length > 50) {
-                tokenElement.textContent = fullToken.substring(0, 25) + '...' + fullToken.substring(fullToken.length - 25);
-            } else {
-                tokenElement.textContent = fullToken;
-            }
-            tokenElement.style.maxWidth = '300px';
-            tokenElement.style.overflow = 'hidden';
-            tokenElement.style.textOverflow = 'ellipsis';
-            tokenElement.style.whiteSpace = 'nowrap';
-            tokenElement.style.wordBreak = 'normal';
-            eyeIcon.classList.remove('mdi-eye-off');
-            eyeIcon.classList.add('mdi-eye');
-        }
-    }
-}
-</script>
-
+	function toggleTokenDisplay(id, fullToken) {
+		const tokenElement = document.getElementById('token-display-' + id);
+		const eyeIcon = document.getElementById('eye-icon-' + id);
+		
+		if (tokenElement && eyeIcon && fullToken) {
+			const isTruncated = tokenElement.textContent.includes('...') || tokenElement.style.maxWidth === '300px';
+			
+			if (isTruncated) {
+				tokenElement.textContent = fullToken;
+				tokenElement.style.maxWidth = 'none';
+				tokenElement.style.overflow = 'visible';
+				tokenElement.style.textOverflow = 'unset';
+				tokenElement.style.whiteSpace = 'normal';
+				tokenElement.style.wordBreak = 'break-all';
+				eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.736m0 0L21 21"/>';
+			} else {
+				if (fullToken.length > 50) {
+					tokenElement.textContent = fullToken.substring(0, 25) + '...' + fullToken.substring(fullToken.length - 25);
+				} else {
+					tokenElement.textContent = fullToken;
+				}
+				tokenElement.style.maxWidth = '300px';
+				tokenElement.style.overflow = 'hidden';
+				tokenElement.style.textOverflow = 'ellipsis';
+				tokenElement.style.whiteSpace = 'nowrap';
+				tokenElement.style.wordBreak = 'normal';
+				eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
+			}
+		}
+	}
+	</script>
 </body>
 </html>

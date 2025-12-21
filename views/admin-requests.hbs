@@ -1,361 +1,422 @@
-<!doctype html>
-<html lang="en" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="utf-8" />
-    <title>{{title}}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="/assets/images/favicon.ico">
-    
-    <!-- DataTables -->
-    <link href="/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="/assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    
-    <!-- Bootstrap Css -->
-    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
-    <!-- Icons Css -->
-    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
-    <!-- App Css-->
-    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
-    <!-- Font Vazir-->
-    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
-    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>گزارش درخواست‌ها | امیر پی</title>
+	<!-- Tailwind CSS CDN -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<!-- DataTables CSS -->
+	<link href="/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+	<link href="/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+	<!-- Bootstrap CSS for Modal -->
+	<link href="/assets/css/bootstrap-rtl.min.css" rel="stylesheet" type="text/css" />
+	<!-- Bootstrap JS for Modal -->
+	<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<link rel="icon" type="image/png" sizes="56x56" href="/images/fav-icon/icon.png">
 </head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-50">
+	<div class="min-h-screen flex">
+		<!-- Sidebar (Right) -->
+		<div class="w-80 bg-white border-l border-gray-200 flex flex-col shadow-xl">
+			<!-- Brand and Logo -->
+			<div class="p-6 border-b border-gray-200">
+				<div class="flex items-center gap-3 mb-2">
+					<div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center relative">
+						<span class="text-white font-bold text-xl">AP</span>
+						<div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+					</div>
+					<div>
+						<div class="font-bold text-gray-900">AmirPay | امیرپی</div>
+						<div class="text-xs text-gray-500 uppercase">امیر سلیمانی خوش اومدی</div>
+					</div>
+				</div>
+			</div>
 
-<body data-sidebar="dark">
-<div id="layout-wrapper">
-    <header id="page-topbar">
-        <div class="navbar-header">
-            <div class="d-flex">
-                <div class="navbar-brand-box">
-                    <a href="/dashboard" class="logo logo-dark">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="c" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                    <a href="/dashboard" class="logo logo-light">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                </div>
-                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
-                    <i class="mdi mdi-menu"></i>
-                </button>
-            </div>
-            <div class="d-flex">
-                <div class="dropdown d-inline-block">
-                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    
-    <div class="vertical-menu">
-        <div data-simplebar class="h-100">
-            <div id="sidebar-menu">
-                <ul class="metismenu list-unstyled" id="side-menu">
-                    <li class="menu-title">پیشخوان</li>
-                    {{#if (eq role 'admin')}}
-                    <li>
-                        <a href="/admin/users" class="waves-effect">
-                            <i class="mdi mdi-account-group"></i>
-                            <span>لیست کاربران</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/requests" class="waves-effect">
-                            <i class="mdi mdi-chart-line"></i>
-                            <span>تعداد درخواست ها کلی</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/services" class="waves-effect">
-                            <i class="mdi mdi-link"></i>
-                            <span>لیست سرویس ها</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/settings" class="waves-effect">
-                            <i class="mdi mdi-cog"></i>
-                            <span>تنظیمات</span>
-                        </a>
-                    </li>
-                    {{/if}}
-                </ul>
-            </div>
-        </div>
-    </div>
-    
-    <div class="main-content">
-        <div class="page-content">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="page-title-box">
-                            <h4>گزارش درخواست‌ها</h4>
-                            <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
-                                <li class="breadcrumb-item active">گزارش درخواست‌ها</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
+			<!-- Navigation Menu -->
+			<nav class="flex-1 p-4 overflow-y-auto">
+				<ul class="space-y-2">
+					<li class="mb-4">
+						<div class="text-xs font-semibold text-gray-500 uppercase px-4 mb-2">پیشخوان</div>
+					</li>
+					{{#if (eq role 'admin')}}
+					<li>
+						<a href="/dashboard" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+							</svg>
+							صفحه اصلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/users" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+							</svg>
+							لیست کاربران
+						</a>
+					</li>
+					<li>
+						<a href="/admin/requests" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+							</svg>
+							تعداد درخواست ها کلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/services" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+							</svg>
+							لیست سرویس ها
+						</a>
+					</li>
+					<li>
+						<a href="/admin/settings" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+							</svg>
+							تنظیمات
+						</a>
+					</li>
+					{{/if}}
+				</ul>
+			</nav>
 
-                <div class="row">
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-sm">
-                                            <div class="avatar-title bg-primary-subtle text-primary rounded-circle font-size-18">
-                                                <i class="mdi mdi-chart-line"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <p class="text-muted mb-1">کل درخواست‌ها</p>
-                                        <h4 class="mb-0">{{stats.totalRequests}}</h4>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-sm">
-                                            <div class="avatar-title bg-success-subtle text-success rounded-circle font-size-18">
-                                                <i class="mdi mdi-check-circle"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <p class="text-muted mb-1">درخواست‌های موفق</p>
-                                        <h4 class="mb-0">{{stats.successfulRequests}}</h4>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-sm">
-                                            <div class="avatar-title bg-danger-subtle text-danger rounded-circle font-size-18">
-                                                <i class="mdi mdi-close-circle"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <p class="text-muted mb-1">درخواست‌های ناموفق</p>
-                                        <h4 class="mb-0">{{stats.failedRequests}}</h4>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-sm">
-                                            <div class="avatar-title bg-warning-subtle text-warning rounded-circle font-size-18">
-                                                <i class="mdi mdi-wallet"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <p class="text-muted mb-1">کل هزینه</p>
-                                        <h4 class="mb-0">{{stats.totalCost}} تومان</h4>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+			<!-- Action Icons -->
+			<div class="p-4 border-t border-gray-200">
+				<div class="flex gap-2 mb-4">
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+						</svg>
+					</button>
+				</div>
+			</div>
 
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-body">
-                                <h4 class="card-title">لیست درخواست‌ها</h4>
-                                <p class="card-title-desc">تمام درخواست‌های API ثبت شده در سیستم</p>
+			<!-- Footer -->
+			<div class="p-4 border-t border-gray-200 mt-auto">
+				<div class="flex items-center gap-2 mb-2">
+					<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+					</svg>
+					<span class="text-sm font-semibold text-gray-900">AmirPay | امیرپی</span>
+				</div>
+				<p class="text-xs text-gray-500 mb-1">© 1404 تمامی حقوق  برای امیرپی بر محفوظ است</p>
+			</div>
+		</div>
 
-                                <table id="datatable-requests" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
-                                    <thead>
-                                    <tr>
-                                        <th>کاربر</th>
-                                        <th>Endpoint</th>
-                                        <th>Method</th>
-                                        <th>وضعیت</th>
-                                        <th>هزینه</th>
-                                        <th>تاریخ</th>
-                                        <th>اطلاعات درخواست</th>
-                                        <th>نوع ثبت اطلاعات</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    {{#each requests}}
-                                    <tr>
-                                        <td>{{#if this.userId.username}}{{this.userId.username}}{{else}}{{this.userId}}{{/if}}</td>
-                                        <td>{{this.endpoint}}</td>
-                                        <td><span class="badge bg-info">{{this.method}}</span></td>
-                                        <td>
-                                            <span class="badge {{#if this.success}}bg-success{{else}}bg-danger{{/if}}">
-                                                {{#if this.success}}موفق{{else}}ناموفق{{/if}}
-                                            </span>
-                                        </td>
-                                        <td>{{this.cost}} تومان</td>
-                                        <td>{{this.createdAt}}</td>
-                                        <td>
-                                            {{#if this.requestData}}
-                                                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#requestDataModal" onclick='showRequestData({{json this.requestData}}, "{{this.endpoint}}")'>
-                                                    <i class="mdi mdi-eye"></i> نمایش
-                                                </button>
-                                            {{else}}
-                                                <span class="text-muted">-</span>
-                                            {{/if}}
-                                        </td>
-                                        <td>
-                                            {{#if this.typeRequest}}
-                                                {{#if (eq this.typeRequest 'local')}}
-                                                    <span class="badge bg-info">local</span>
-                                                {{else if (eq this.typeRequest 'jibit')}}
-                                                    <span class="badge bg-warning">jibit</span>
-                                                {{else}}
-                                                    <span class="badge bg-secondary">{{this.typeRequest}}</span>
-                                                {{/if}}
-                                            {{else if this.responseData.cached}}
-                                                <span class="badge bg-info">local</span>
-                                            {{else}}
-                                                <span class="badge bg-warning">jibit</span>
-                                            {{/if}}
-                                        </td>
-                                    </tr>
-                                    {{/each}}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <footer class="footer">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-12">
-                        © <script>document.write(new Date().getFullYear())</script> ادمین استعلام
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </div>
-</div>
+		<!-- Main Content Area (Left) -->
+		<div class="flex-1 flex flex-col overflow-hidden">
+			<!-- Header -->
+			<header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+				<div>
+					<div class="flex items-center gap-4 mb-2">
+						<h1 class="text-2xl font-bold text-gray-900">گزارش درخواست‌ها</h1>
+						<div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+							</svg>
+						</div>
+					</div>
+					<p class="text-sm text-gray-600">تمام درخواست‌های API ثبت شده در سیستم</p>
+				</div>
+				<div class="flex items-center gap-4">
+					<!-- Search -->
+					<div class="relative hidden lg:block">
+						<input type="text" placeholder="جستجو..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none w-64">
+						<svg class="w-5 h-5 text-gray-400 absolute right-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+						</svg>
+					</div>
+					<!-- User Menu -->
+					<div class="relative">
+						<button class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+							<div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+								{{#if role}}{{substring role 0 1}}{{else}}U{{/if}}
+							</div>
+						</button>
+					</div>
+				</div>
+			</header>
 
-<div class="rightbar-overlay"></div>
+			<!-- Main Content -->
+			<main class="flex-1 overflow-y-auto p-8 relative">
+				<!-- Background Graphics -->
+				<div class="absolute inset-0 opacity-5 pointer-events-none">
+					<svg class="absolute top-20 left-20 w-32 h-32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M50 20L70 40L50 50L30 40L50 20Z" fill="#3B82F6"/>
+						<path d="M30 40L50 50L30 60L10 50L30 40Z" fill="#60A5FA"/>
+					</svg>
+				</div>
 
-<!-- Modal for Request Data -->
-<div class="modal fade" id="requestDataModal" tabindex="-1" aria-labelledby="requestDataModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="requestDataModalLabel">اطلاعات درخواست</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div id="requestDataContent">
-                    <!-- Data will be populated here -->
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
-            </div>
-        </div>
-    </div>
-</div>
+				<div class="relative z-10">
+					<!-- Statistics Cards -->
+					<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+						<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+							<div class="flex items-center gap-4">
+								<div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+									<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+									</svg>
+								</div>
+								<div>
+									<p class="text-sm text-gray-600 mb-1">کل درخواست‌ها</p>
+									<h4 class="text-2xl font-bold text-gray-900">{{stats.totalRequests}}</h4>
+								</div>
+							</div>
+						</div>
+						<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+							<div class="flex items-center gap-4">
+								<div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+									<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+									</svg>
+								</div>
+								<div>
+									<p class="text-sm text-gray-600 mb-1">درخواست‌های موفق</p>
+									<h4 class="text-2xl font-bold text-gray-900">{{stats.successfulRequests}}</h4>
+								</div>
+							</div>
+						</div>
+						<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+							<div class="flex items-center gap-4">
+								<div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+									<svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+									</svg>
+								</div>
+								<div>
+									<p class="text-sm text-gray-600 mb-1">درخواست‌های ناموفق</p>
+									<h4 class="text-2xl font-bold text-gray-900">{{stats.failedRequests}}</h4>
+								</div>
+							</div>
+						</div>
+						<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+							<div class="flex items-center gap-4">
+								<div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+									<svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+									</svg>
+								</div>
+								<div>
+									<p class="text-sm text-gray-600 mb-1">کل هزینه</p>
+									<h4 class="text-2xl font-bold text-gray-900">{{stats.totalCost}} تومان</h4>
+								</div>
+							</div>
+						</div>
+					</div>
 
-<script src="/assets/libs/jquery/jquery.min.js"></script>
-<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
-<script src="/assets/libs/simplebar/simplebar.min.js"></script>
-<script src="/assets/libs/node-waves/waves.min.js"></script>
-<script src="/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
-<script src="/assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
-<script src="/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
-<script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+					<!-- Requests Table Card -->
+					<div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+						<div class="p-6 border-b border-gray-200 bg-gray-50">
+							<h2 class="text-xl font-bold text-gray-900">لیست درخواست‌ها</h2>
+						</div>
+						<div class="overflow-x-auto">
+							<table id="datatable-requests" class="w-full">
+								<thead>
+									<tr class="bg-gradient-to-r from-gray-50 to-gray-100 border-b-2 border-gray-300">
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">کاربر</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">Endpoint</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">Method</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">وضعیت</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">هزینه</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">تاریخ</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider border-l border-gray-300">اطلاعات درخواست</th>
+										<th class="px-5 py-4 text-right text-xs font-bold text-gray-800 uppercase tracking-wider">نوع ثبت اطلاعات</th>
+									</tr>
+								</thead>
+								<tbody class="bg-white divide-y divide-gray-200">
+									{{#each requests}}
+									<tr class="hover:bg-blue-50 transition-colors border-b border-gray-100">
+										<td class="px-5 py-4 whitespace-nowrap text-sm font-medium text-gray-900 border-l border-gray-200">{{#if this.userId.username}}{{this.userId.username}}{{else}}{{this.userId}}{{/if}}</td>
+										<td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700 border-l border-gray-200 font-mono">{{this.endpoint}}</td>
+										<td class="px-5 py-4 whitespace-nowrap border-l border-gray-200">
+											<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-50 text-blue-700 border border-blue-300 shadow-sm">{{this.method}}</span>
+										</td>
+										<td class="px-5 py-4 whitespace-nowrap border-l border-gray-200">
+											{{#if this.success}}
+												<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-green-50 text-green-700 border border-green-300 shadow-sm">موفق</span>
+											{{else}}
+												<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-red-50 text-red-700 border border-red-300 shadow-sm">ناموفق</span>
+											{{/if}}
+										</td>
+										<td class="px-5 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 border-l border-gray-200">{{this.cost}} تومان</td>
+										<td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700 border-l border-gray-200">{{this.createdAt}}</td>
+										<td class="px-5 py-4 whitespace-nowrap border-l border-gray-200">
+											{{#if this.requestData}}
+												<button type="button" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold inline-flex items-center gap-2 shadow-md hover:shadow-lg transform hover:scale-105" data-bs-toggle="modal" data-bs-target="#requestDataModal" onclick='showRequestData({{json this.requestData}}, "{{this.endpoint}}")'>
+													<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+														<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+														<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+													</svg>
+													نمایش
+												</button>
+											{{else}}
+												<span class="text-gray-400 text-sm">-</span>
+											{{/if}}
+										</td>
+										<td class="px-5 py-4 whitespace-nowrap">
+											{{#if this.typeRequest}}
+												{{#if (eq this.typeRequest 'local')}}
+													<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-50 text-blue-700 border border-blue-300 shadow-sm">local</span>
+												{{else if (eq this.typeRequest 'jibit')}}
+													<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-yellow-50 text-yellow-700 border border-yellow-300 shadow-sm">locals</span>
+												{{else}}
+													<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-gray-50 text-gray-700 border border-gray-300 shadow-sm">{{this.typeRequest}}</span>
+												{{/if}}
+											{{else if this.responseData.cached}}
+												<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-50 text-blue-700 border border-blue-300 shadow-sm">local</span>
+											{{else}}
+												<span class="px-3 py-1.5 text-xs font-semibold rounded-md bg-yellow-50 text-yellow-700 border border-yellow-300 shadow-sm">local</span>
+											{{/if}}
+										</td>
+									</tr>
+									{{/each}}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
 
-<script>
-function showRequestData(requestData, endpoint) {
-    const contentDiv = document.getElementById('requestDataContent');
-    const modalLabel = document.getElementById('requestDataModalLabel');
-    
-    modalLabel.textContent = 'اطلاعات درخواست - ' + endpoint;
-    
-    let html = '<div class="table-responsive"><table class="table table-bordered">';
-    html += '<tbody>';
-    
-    // Field mapping for Persian labels
-    const fieldLabels = {
-        'accountNumber': 'شماره حساب',
-        'bankName': 'بانک',
-        'iban': 'شبا',
-        'cardNumber': 'شماره کارت',
-        'cardNo': 'شماره کارت',
-        'depositNumber': 'شماره سپرده',
-        'fullName': 'نام کامل',
-        'firstName': 'نام',
-        'lastName': 'نام خانوادگی',
-        'nationalCode': 'کد ملی',
-        'mobileNumber': 'شماره موبایل',
-        'postalCode': 'کد پستی',
-        'code': 'کد',
-        'type': 'نوع',
-        'fatherName': 'نام پدر',
-        'birthDate': 'تاریخ تولد',
-        'address': 'آدرس'
-    };
-    
-    // Display all fields from requestData
-    for (const [key, value] of Object.entries(requestData)) {
-        if (value !== null && value !== undefined && value !== '') {
-            const label = fieldLabels[key] || key;
-            html += '<tr>';
-            html += '<td><strong>' + label + ':</strong></td>';
-            html += '<td>' + value + '</td>';
-            html += '</tr>';
-        }
-    }
-    
-    html += '</tbody></table></div>';
-    
-    contentDiv.innerHTML = html;
-}
+	<!-- Modal for Request Data -->
+	<div class="modal fade" id="requestDataModal" tabindex="-1" aria-labelledby="requestDataModalLabel" aria-hidden="true" style="z-index: 1055;">
+		<div class="modal-dialog modal-dialog-centered modal-lg" style="z-index: 1056;">
+			<div class="modal-content bg-white rounded-2xl shadow-2xl border-0" style="z-index: 1057;">
+				<!-- Modal Header -->
+				<div class="modal-header p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-gray-50 rounded-t-2xl flex items-center justify-between">
+					<div class="flex items-center gap-3">
+						<div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+							</svg>
+						</div>
+						<h5 class="modal-title text-xl font-bold text-gray-900" id="requestDataModalLabel">اطلاعات درخواست</h5>
+					</div>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				
+				<!-- Modal Body -->
+				<div class="modal-body p-6 max-h-96 overflow-y-auto">
+					<div id="requestDataContent" class="space-y-2">
+						<!-- Data will be populated here -->
+					</div>
+				</div>
+				
+				<!-- Modal Footer -->
+				<div class="modal-footer p-6 border-t border-gray-200 bg-gray-50 rounded-b-2xl flex items-center justify-end">
+					<button type="button" class="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium" data-bs-dismiss="modal">بستن</button>
+				</div>
+			</div>
+		</div>
+	</div>
 
-$(document).ready(function() {
-    $('#datatable-requests').DataTable({
-        language: {
-            url: '//cdn.datatables.net/plug-ins/1.11.5/i18n/Persian.json'
-        },
-        order: [[5, 'desc']],
-        responsive: true
-    });
-});
-</script>
+	<!-- DataTables JS -->
+	<script src="/assets/libs/jquery/jquery.min.js"></script>
+	<script src="/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+	<script src="/assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+	<script src="/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+	<script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
 
-<script src="/assets/js/app.js"></script>
+	<script>
+	function showRequestData(requestData, endpoint) {
+		const contentDiv = document.getElementById('requestDataContent');
+		const modalLabel = document.getElementById('requestDataModalLabel');
+		
+		modalLabel.textContent = 'اطلاعات درخواست - ' + endpoint;
+		
+		const fieldLabels = {
+			'accountNumber': 'شماره حساب',
+			'bankName': 'بانک',
+			'iban': 'شبا',
+			'cardNumber': 'شماره کارت',
+			'cardNo': 'شماره کارت',
+			'depositNumber': 'شماره سپرده',
+			'fullName': 'نام کامل',
+			'firstName': 'نام',
+			'lastName': 'نام خانوادگی',
+			'nationalCode': 'کد ملی',
+			'mobileNumber': 'شماره موبایل',
+			'postalCode': 'کد پستی',
+			'code': 'کد',
+			'type': 'نوع',
+			'fatherName': 'نام پدر',
+			'birthDate': 'تاریخ تولد',
+			'address': 'آدرس'
+		};
+		
+		let html = '';
+		let hasData = false;
+		
+		for (const [key, value] of Object.entries(requestData)) {
+			if (value !== null && value !== undefined && value !== '') {
+				hasData = true;
+				const label = fieldLabels[key] || key;
+				html += '<div class="flex items-start gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200 hover:bg-gray-100 transition-colors">';
+				html += '<div class="flex-shrink-0 w-32">';
+				html += '<span class="text-sm font-semibold text-gray-700">' + label + ':</span>';
+				html += '</div>';
+				html += '<div class="flex-1">';
+				html += '<span class="text-sm text-gray-900 font-medium break-words">' + value + '</span>';
+				html += '</div>';
+				html += '</div>';
+			}
+		}
+		
+		if (!hasData) {
+			html = '<div class="text-center py-8 text-gray-500">';
+			html += '<svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">';
+			html += '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>';
+			html += '</svg>';
+			html += '<p>اطلاعاتی برای نمایش وجود ندارد</p>';
+			html += '</div>';
+		}
+		
+		contentDiv.innerHTML = html;
+	}
+
+	$(document).ready(function() {
+		$('#datatable-requests').DataTable({
+			language: {
+				url: '//cdn.datatables.net/plug-ins/1.11.5/i18n/Persian.json'
+			},
+			order: [[5, 'desc']],
+			responsive: true
+		});
+	});
+	</script>
+	
+	<style>
+	/* Ensure modal appears above everything */
+	.modal {
+		z-index: 1055 !important;
+	}
+	.modal-backdrop {
+		z-index: 1050 !important;
+		background-color: rgba(0, 0, 0, 0.5) !important;
+	}
+	.modal-dialog {
+		z-index: 1056 !important;
+	}
+	.modal-content {
+		z-index: 1057 !important;
+	}
+	</style>
 </body>
 </html>

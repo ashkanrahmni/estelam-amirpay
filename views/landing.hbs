@@ -1,377 +1,333 @@
-{{!-- Content starts from preloader section --}}
-<!-- ===================================================
-	Loading Transition
-==================================================== -->
-<section>
-	<div id="preloader">
-		<div id="ctn-preloader" class="ctn-preloader">
-			<div class="animation-preloader">
-				<div class="spinner"></div>
-				
-			</div>	
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<script src="https://cdn.tailwindcss.com"></script>
+	<title>سرویس استعلام امیر پی - API های استعلام و تطبیق اطلاعات</title>
+</head>
+<body>
+	<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50">
+	<!-- Navigation Header -->
+	<nav class="bg-white shadow-sm sticky top-0 z-50">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="flex justify-between items-center h-20">
+				<div class="flex items-center gap-3">
+					<img src="/images/ap.png" alt="AmirPay" class="w-16 h-16">
+					<div>
+						<div class="text-xl font-bold text-gray-900">امیرپی</div>
+						<div class="text-xs text-gray-500 uppercase">سرویس اعتبارسنجی و استعلام</div>
+					</div>
+				</div>
+				<div class="hidden md:flex items-center gap-6">
+					<a href="#features" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">ویژگی‌ها</a>
+					<a href="#api-docs" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">مستندات API</a>
+					<a href="#pricing" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">قیمت‌گذاری</a>
+					<a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">تماس با ما</a>
+				</div>
+				<div class="flex items-center gap-4">
+					<a href="/auth/login" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">ورود</a>
+					<a href="/auth/register" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+						شروع کنید
+					</a>
+				</div>
+			</div>
 		</div>
-	</div>
-</section>
+	</nav>
 
+	<!-- Hero Section -->
+	<section class="py-20 px-4">
+		<div class="max-w-7xl mx-auto">
+			<div class="grid lg:grid-cols-2 gap-12 items-center">
+				<!-- Left Content -->
+				<div>
+					<div class="flex items-center gap-4 mb-6">
+						<h1 class="text-5xl lg:text-4xl font-bold text-gray-900">سرویس استعلام امیر پی</h1>
+						<div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+							<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+							</svg>
+						</div>
+					</div>
+					<p class="text-xl text-gray-600 mb-4">راهکار هوشمند استعلام و تطبیق اطلاعات</p>
+					<p class="text-lg text-gray-700 leading-relaxed mb-8">
+						با استفاده از API های قدرتمند ما، به راحتی اطلاعات را استعلام و تطبیق دهید. سرویس امن، سریع و قابل اعتماد برای کسب و کارهای دیجیتال. 7 روز استفاده رایگان برای تست.
+					</p>
+					<div class="flex flex-wrap gap-4">
+						<a href="/auth/register" class="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 flex items-center gap-2">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+							</svg>
+							شروع کنید
+						</a>
+						<a href="#api-docs" class="px-8 py-4 bg-white text-blue-600 border-2 border-blue-500 rounded-xl font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all duration-200 flex items-center gap-2">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+							</svg>
+							مشاهده مستندات
+						</a>
+					</div>
+				</div>
+				<!-- Right Illustration -->
+				<div class="hidden lg:block">
+					<div class="relative">
+						<div class="absolute inset-0 opacity-10">
+							<svg class="w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="200" cy="200" r="150" stroke="#3B82F6" stroke-width="2"/>
+								<path d="M200 50 Q100 100 50 200 Q100 300 200 350 Q300 300 350 200 Q300 100 200 50" stroke="#60A5FA" stroke-width="1.5" fill="none"/>
+							</svg>
+						</div>
+						<div class="relative bg-white rounded-3xl shadow-2xl p-8">
+							<div class="text-center">
+								<div class="w-32 h-32 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+									<svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+									</svg>
+								</div>
+								<h3 class="text-2xl font-bold text-gray-800 mb-4">سرویس استعلام امیر پی</h3>
+								<p class="text-gray-600 mb-6">راهکارهای امن و سریع برای استعلام اطلاعات</p>
+								<div class="grid grid-cols-2 gap-4">
+									<div class="bg-blue-50 rounded-lg p-4">
+										<div class="text-2xl font-bold text-blue-600 mb-1">اعتبار رایگان</div>
+										<div class="text-sm text-gray-600"> اعتبار رایگان با ثبت نام</div>
+									</div>
+									<div class="bg-blue-50 rounded-lg p-4">
+										<div class="text-2xl font-bold text-blue-600 mb-1">اتصال سریع</div>
+										<div class="text-sm text-gray-600">مستندات جامع و کامل با محیط تست</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-<!-- 
-=============================================
-	Theme Main Menu
-============================================== 
--->
-<div class="theme-main-menu sticky-menu theme-menu-three">
-	<div class="d-flex align-items-center justify-content-center">
-		<div class="logo "><a href="/"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt=""></a></div>
+	<!-- Statistics Section -->
+	<section class="py-12 bg-white">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+				<div class="text-center">
+					<div class="text-4xl font-bold text-blue-600 mb-2">+۱۰۰</div>
+					<div class="text-gray-600">سرویس </div>
+				</div>
+				<div class="text-center">
+					<div class="text-4xl font-bold text-blue-600 mb-2">۲۴/۷</div>
+					<div class="text-gray-600">پشتیبانی</div>
+				</div>
+				<div class="text-center">
+					<div class="text-4xl font-bold text-blue-600 mb-2">۹۹%</div>
+					<div class="text-gray-600">رضایت مشتری</div>
+				</div>
+				<div class="text-center">
+					<div class="text-4xl font-bold text-blue-600 mb-2">+۵۰۰</div>
+					<div class="text-gray-600">کاربر فعال</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-		<nav id="mega-menu-holder" class="navbar navbar-expand-lg">
-			<div  class="container nav-container">
-				<button class="navbar-toggler">
-			        <span></span>
-			    </button>
-			   <div class="navbar-collapse collapse" id="navbarSupportedContent">
-			   		<div class="d-lg-flex justify-content-between align-items-center">
-			   			<ul class="navbar-nav">
-			   				<li class="nav-item dropdown position-static active">
-				            <a class="nav-link" href="#">خانه</a>
-				        </li>
-	   					<li class="nav-item dropdown position-static ط">
-				            <a class="nav-link" href="https://estelam.amirpay.top/api">مستندات</a>
-				        </li>
-						<li class="nav-item dropdown position-static ط">
-				            <a class="nav-link" href="https://estelam.amirpay.top/api">درباره ما</a>
-				        </li>
-						<li class="nav-item dropdown position-static ">
-				            <a class="nav-link" href="https://estelam.amirpay.top/api">تماس ما</a>
-				        </li>
-				
-				   </ul>
+	<!-- Features Section -->
+	<section id="features" class="py-20 px-4 bg-gradient-to-br from-blue-50 via-white to-blue-50">
+		<div class="max-w-7xl mx-auto">
+			<div class="text-center mb-16">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">سرویس‌های استعلام و تطبیق اطلاعات</h2>
+				<p class="text-xl text-gray-600">با بالاترین امنیت و سرعت</p>
+			</div>
+			<div class="grid md:grid-cols-2 gap-8">
+				<!-- Feature 1 -->
+				<div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+					<div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+						<svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+						</svg>
+					</div>
+					<h3 class="text-2xl font-bold text-gray-900 mb-4">استعلام هویت</h3>
+					<p class="text-gray-700 leading-relaxed mb-6">
+						استعلام و تأیید هویت افراد با استفاده از API های امن و سریع. مناسب برای احراز هویت و KYC.
+					</p>
+					<a href="#api-docs" class="text-blue-600 font-semibold hover:underline flex items-center gap-2">
+						مشاهده مستندات
+						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+						</svg>
+					</a>
+				</div>
+				<!-- Feature 2 -->
+				<div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+					<div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+						<svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+						</svg>
+					</div>
+					<h3 class="text-2xl font-bold text-gray-900 mb-4">تطبیق اطلاعات</h3>
+					<p class="text-gray-700 leading-relaxed mb-6">
+						تطبیق و مقایسه اطلاعات با دقت بالا. امنیت کامل و سرعت بالا برای کسب و کارهای بزرگ.
+					</p>
+					<a href="#api-docs" class="text-blue-600 font-semibold hover:underline flex items-center gap-2">
+						مشاهده مستندات
+						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+						</svg>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
 
-					<ul class="right-widget user-login-button d-flex align-items-center justify-content-center">
-						<li>
-							<a href="/auth/login" class="signIn-action d-flex align-items-center">
-								<img src="images/icon/52.svg" alt="">
-								<span>ورود</span>
-							</a>
-						</li>
-						<li>
-							<a href="/auth/register" class="signUp-action d-flex align-items-center">
-								<span>الان شروع کنید</span>
-								<img src="images/icon/53.svg" alt="">
-							</a>
-						</li>
+	<!-- API Documentation Section -->
+	<section id="api-docs" class="py-20 px-4 bg-white">
+		<div class="max-w-7xl mx-auto">
+			<div class="text-center mb-16">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">مستندات API</h2>
+				<p class="text-xl text-gray-600">راهنمای کامل برای استفاده از API های ما</p>
+			</div>
+			<div class="grid md:grid-cols-3 gap-8">
+				<!-- Doc Card 1 -->
+				<div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+					<div class="text-blue-600 mb-4">
+						<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+						</svg>
+					</div>
+					<h3 class="text-xl font-bold text-gray-900 mb-3">API امن و سریع</h3>
+					<p class="text-gray-700 mb-4">ارائه API های RESTful با بالاترین سطح امنیت و سرعت پاسخگویی برای استعلام اطلاعات</p>
+					<a href="https://estelam.amirpay.top/api" target="_blank" class="text-blue-600 font-semibold hover:underline">
+						مشاهده مستندات →
+					</a>
+				</div>
+				<!-- Doc Card 2 -->
+				<div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+					<div class="text-blue-600 mb-4">
+						<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+						</svg>
+					</div>
+					<h3 class="text-xl font-bold text-gray-900 mb-3">مستندات کامل</h3>
+					<p class="text-gray-700 mb-4">مستندات جامع و واضح برای تمام API ها با نمونه کد و راهنمای استفاده</p>
+					<a href="https://estelam.amirpay.top/api" target="_blank" class="text-blue-600 font-semibold hover:underline">
+						مشاهده مستندات →
+					</a>
+				</div>
+				<!-- Doc Card 3 -->
+				<div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+					<div class="text-blue-600 mb-4">
+						<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+						</svg>
+					</div>
+					<h3 class="text-xl font-bold text-gray-900 mb-3">پشتیبانی 24/7</h3>
+					<p class="text-gray-700 mb-4">پشتیبانی فنی 24 ساعته و 7 روز هفته برای پاسخگویی به سوالات و رفع مشکلات شما</p>
+					<a href="#contact" class="text-blue-600 font-semibold hover:underline">
+						تماس با ما →
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- How It Works Section -->
+	<section class="py-20 px-4 bg-gradient-to-br from-blue-50 via-white to-blue-50">
+		<div class="max-w-7xl mx-auto">
+			<div class="text-center mb-16">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">چگونه کار می کند</h2>
+				<p class="text-xl text-gray-600">راهکار ساده و سریع برای استعلام اطلاعات با سرویس امیر پی</p>
+			</div>
+			<div class="grid md:grid-cols-3 gap-8">
+				<!-- Step 1 -->
+				<div class="text-center">
+					<div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">
+						01
+					</div>
+					<h3 class="text-xl font-bold text-gray-900 mb-4">ثبت نام کنید</h3>
+					<p class="text-gray-700">حساب کاربری خود را ایجاد کنید و API Key دریافت کنید</p>
+				</div>
+				<!-- Step 2 -->
+				<div class="text-center">
+					<div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">
+						02
+					</div>
+					<h3 class="text-xl font-bold text-gray-900 mb-4">مستندات را مطالعه کنید</h3>
+					<p class="text-gray-700">راهنمای کامل API ها را مطالعه کنید و نمونه کدها را ببینید</p>
+				</div>
+				<!-- Step 3 -->
+				<div class="text-center">
+					<div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">
+						03
+					</div>
+					<h3 class="text-xl font-bold text-gray-900 mb-4">یکپارچه‌سازی کنید</h3>
+					<p class="text-gray-700">API را در سیستم خود یکپارچه کنید و شروع به استفاده کنید</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section class="py-20 px-4 bg-white">
+		<div class="max-w-4xl mx-auto text-center">
+			<div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl p-12 shadow-2xl">
+				<h2 class="text-4xl font-bold text-white mb-4">همین حالا شروع کنید</h2>
+				<p class="text-xl text-blue-100 mb-8">7 روز استفاده رایگان برای تست API های ما</p>
+				<div class="flex flex-wrap justify-center gap-4">
+					<a href="/auth/register" class="px-8 py-4 bg-white text-blue-600 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200">
+						ثبت نام رایگان
+					</a>
+					<a href="/auth/login" class="px-8 py-4 bg-blue-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200">
+						ورود به حساب کاربری
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer id="contact" class="bg-gray-900 text-white py-12 px-4">
+		<div class="max-w-7xl mx-auto">
+			<div class="grid md:grid-cols-4 gap-8 mb-8">
+				<div>
+					<div class="flex items-center gap-3 mb-4">
+						<img src="/images/ap.png" alt="AmirPay" class="w-12 h-12">
+						<div>
+							<div class="font-bold">امیرپی</div>
+							<div class="text-xs text-gray-400 uppercase">API Service</div>
+						</div>
+					</div>
+					<p class="text-gray-400 text-sm">سرویس استعلام و تطبیق اطلاعات با بالاترین سطح امنیت و سرعت</p>
+				</div>
+				<div>
+					<h4 class="font-bold mb-4">خدمات</h4>
+					<ul class="space-y-2 text-sm text-gray-400">
+						<li><a href="#" class="hover:text-white transition-colors">استعلام هویت</a></li>
+						<li><a href="#" class="hover:text-white transition-colors">استعلام حساب بانکی</a></li>
+						<li><a href="#" class="hover:text-white transition-colors">تطبیق اطلاعات</a></li>
+						<li><a href="#" class="hover:text-white transition-colors">API های استعلامی</a></li>
 					</ul>
-			   		</div>
-			   	</div>
-			</div> 
-		</nav>
-	</div>
-</div> <!-- /.theme-main-menu -->
-
-
-		
-<!-- 
-=============================================
-	Theme Hero Banner
-============================================== 
--->
-<div class="hero-banner-three">
-	<div class="container">
-		<div class="row">
-			<div class="col-xl-9 col-lg-11 col-md-8 m-auto">
-				<h1 class="font-rubik">سرویس استعلام امیر پی - راهکار هوشمند استعلام و تطبیق اطلاعات</h1>
+				</div>
+				<div>
+					<h4 class="font-bold mb-4">ارتباط با ما</h4>
+					<ul class="space-y-2 text-sm text-gray-400">
+						<li><a href="#" class="hover:text-white transition-colors">درباره ما</a></li>
+						<li><a href="#" class="hover:text-white transition-colors">تماس با ما</a></li>
+						<li><a href="https://estelam.amirpay.top/api" target="_blank" class="hover:text-white transition-colors">مستندات</a></li>
+					</ul>
+				</div>
+				<div>
+					<h4 class="font-bold mb-4">راه های ارتباطی</h4>
+					<ul class="space-y-2 text-sm text-gray-400">
+						<li>ایران، تهران</li>
+						<li><a href="mailto:support@amirpay.ir" class="hover:text-white transition-colors">support@amirpay.ir</a></li>
+						<li>021-12345678</li>
+					</ul>
+				</div>
 			</div>
-			<div class="col-xl-8 col-lg-9 m-auto">
-				<p class="sub-text font-rubik">با استفاده از API های قدرتمند ما، به راحتی اطلاعات را استعلام و تطبیق دهید. سرویس امن، سریع و قابل اعتماد برای کسب و کارهای دیجیتال. 7 روز استفاده رایگان برای تست.</p>
+			<div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+				<p>© 1404 سرویس استعلام امیر پی. تمامی حقوق محفوظ است.</p>
+				<p class="mt-2">تیم امیر پی</p>
 			</div>
 		</div>
-		<div class="search-filter-form">
-			<form action="#">
-				<input type="text" placeholder="جستجوی API...">
-				<button><img src="images/icon/54.svg" alt=""></button>
-				<select class="form-control" id="exampleFormControlSelect1">
-			      <option>همه سرویس‌ها</option>
-			      <option>استعلام هویت</option>
-			      <option>استعلام حساب بانکی</option>
-			      <option>تطبیق اطلاعات</option>
-			      <option>مستندات API</option>
-			    </select>
-			</form>
-		</div>
-		<p class="sing-in-call">از قبل حساب کاربری دارید؟ <a href="/auth/login" class="font-rubik">وارد شوید</a>.</p>
-		<img src="images/assets/ils_09.svg" alt="" class="illustration">
-	</div> 
-	<img src="images/shape/68.svg" alt="" class="shapes shape-one">
-	<img src="images/shape/69.svg" alt="" class="shapes shape-two">
-	<img src="images/shape/70.svg" alt="" class="shapes shape-three">
-	<img src="images/shape/71.svg" alt="" class="shapes shape-four">
-	<img src="images/shape/72.svg" alt="" class="shapes shape-five">
-	<img src="images/shape/73.svg" alt="" class="shapes shape-six">
-	<img src="images/shape/74.svg" alt="" class="shapes shape-seven">
-	<img src="images/shape/75.svg" alt="" class="shapes shape-eight">
-	<img src="images/shape/76.svg" alt="" class="shapes shape-nine">
-	<img src="images/shape/77.svg" alt="" class="shapes shape-ten">
-</div> <!-- /.hero-banner-three -->
-
-	
-
-<!-- 
-=============================================
-	Fancy Feature Eight
-============================================== 
--->
-<div class="fancy-feature-eight mt-110 md-mt-80">
-	<div class="container">
-		<div class="row">
-			<div class="col-xl-12 m-auto">
-				<div class="title-style-four text-center mb-80 md-mb-30">
-					<h2>سرویس‌های استعلام و تطبیق اطلاعات با
-						<span> بالاترین امنیت <img src="images/shape/line-shape-3.svg" alt=""></span>
-						و سرعت.
-					</h2>
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-xl-11 m-auto">
-				<div class="row">
-					<div class="col-md-6" data-aos="fade-up" data-aos-duration="1200">
-						<div class="block-style-ten">
-							<div class="icon"><img src="images/icon/55.svg" alt=""></div>
-							<h6 class="title">استعلام هویت</h6>
-							<p>استعلام و تأیید هویت افراد با استفاده از API های امن و سریع. مناسب برای احراز هویت و KYC.</p>
-							<a href="#"><img src="images/icon/56-2.svg" alt=""></a>
-						</div> <!-- /.block-style-ten -->
-					</div>
-					<div class="col-md-6" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="100">
-						<div class="block-style-ten">
-							<div class="icon"><img src="images/icon/57.svg" alt=""></div>
-							<h6 class="title">تطبیق اطلاعات</h6>
-							<p>تطبیق و مقایسه اطلاعات با دقت بالا. امنیت کامل و سرعت بالا برای کسب و کارهای بزرگ.</p>
-							<a href="#"><img src="images/icon/56-2.svg" alt=""></a>
-						</div> <!-- /.block-style-ten -->
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div> <!-- /.fancy-feature-eight -->
-	
-
-
-<!-- 
-=============================================
-	Fancy Text block Sixteen
-============================================== 
--->
-<div class="fancy-text-block-sixteen mt-200 md-mt-80">
-	<div class="container">
-		<div class="img-slick-slider">
-			<div class="item"><img src="images/assets/feature-img-12.png" alt=""></div>
-			<div class="item"><img src="images/assets/feature-img-12.png" alt=""></div>
-			<div class="item"><img src="images/assets/feature-img-12.png" alt=""></div>
-		</div>
-
-		<div class="row justify-content-between">
-			<div class="col-lg-3 col-md-4">
-				<div class="block-style-eleven mt-40">
-					<div class="num font-rubik">01</div>
-					<div class="title">API امن و سریع</div>
-					<p class="font-rubik">ارائه API های RESTful با بالاترین سطح امنیت و سرعت پاسخگویی برای استعلام اطلاعات</p>
-				</div> <!-- /.block-style-eleven -->
-			</div>
-			<div class="col-lg-3 col-md-4">
-				<div class="block-style-eleven mt-40">
-					<div class="num font-rubik">02</div>
-					<div class="title">مستندات کامل</div>
-					<p class="font-rubik">مستندات جامع و واضح برای تمام API ها با نمونه کد و راهنمای استفاده.</p>
-				</div> <!-- /.block-style-eleven -->
-			</div>
-			<div class="col-lg-3 col-md-4">
-				<div class="block-style-eleven mt-40">
-					<div class="num font-rubik">03</div>
-					<div class="title">پشتیبانی 24/7</div>
-					<p class="font-rubik">پشتیبانی فنی 24 ساعته و 7 روز هفته برای پاسخگویی به سوالات و رفع مشکلات شما</p>
-				</div> <!-- /.block-style-eleven -->
-			</div>
-		</div>
-	</div>
-</div> <!-- /.fancy-text-block-sixteen -->
-
-
-
-<!--
-=====================================================
-	Fancy Feature Eight
-=====================================================
--->
-<div class="fancy-feature-eight pt-150 md-pt-100">
-	<div class="container">
-		<div class="title-style-four text-center mb-60 md-mb-40">
-			<div class="row">
-				<div class="col-lg-10 m-auto">
-					<h6>چگونه کار می کند</h6>
-					<h2>راهکار ساده و سریع برای
-						<span>استعلام اطلاعات <img src="images/shape/line-shape-2.svg" alt=""></span>با سرویس امیر پی
-					</h2>
-				</div>
-			</div>
-		</div>
-
-		<div class="block-style-twelve">
-			<div class="row">
-				<div class="col-lg-6 col-md-8 mr-auto order-lg-last" data-aos="fade-right" data-aos-duration="1200">
-					<div class="illustration-holder">
-						<img src="images/assets/ils_10.svg" alt="">
-					</div>
-				</div>
-				<div class="col-lg-5 order-lg-first" data-aos="fade-left" data-aos-duration="1200">
-					<div class="text-wrapper">
-						<h6>مستندات کامل</h6>
-						<h2 class="font-rubik title">مستندات جامع و واضح برای تمام API ها</h2>
-						<p>با سرویس استعلام امیر پی، مستندات کامل و نمونه کدهای آماده برای تمام API ها در اختیار شماست. راهنمای گام به گام برای یکپارچه‌سازی سریع.</p>
-					</div> <!-- /.text-wrapper -->
-				</div>
-			</div>
-		</div> <!-- /.block-style-twelve -->
-
-		<div class="block-style-twelve">
-			<div class="row">
-				<div class="col-lg-6 col-md-8 ml-auto" data-aos="fade-left" data-aos-duration="1200">
-					<div class="illustration-holder">
-						<img src="images/assets/ils_11.svg" alt="">
-					</div>
-				</div>
-				<div class="col-lg-5" data-aos="fade-right" data-aos-duration="1200">
-					<div class="text-wrapper">
-						<h6>یکپارچه‌سازی آسان</h6>
-						<h2 class="font-rubik title">یکپارچه‌سازی سریع با سیستم‌های موجود شما</h2>
-						<p>API های RESTful استاندارد که به راحتی با هر زبان برنامه‌نویسی و پلتفرمی قابل استفاده است. نمونه کدهای آماده برای Python، Node.js، PHP و Java.</p>
-					</div> <!-- /.text-wrapper -->
-				</div>
-			</div>
-		</div> <!-- /.block-style-twelve -->
-
-		<div class="block-style-twelve">
-			<div class="row">
-				<div class="col-lg-6 col-md-8 mr-auto order-lg-last" data-aos="fade-right" data-aos-duration="1200">
-					<div class="illustration-holder">
-						<img src="images/assets/ils_12.svg" alt="">
-					</div>
-				</div>
-				<div class="col-lg-5 order-lg-first" data-aos="fade-left" data-aos-duration="1200">
-					<div class="text-wrapper">
-						<h6>امنیت و سرعت</h6>
-						<h2 class="font-rubik title">بالاترین سطح امنیت و سرعت پاسخگویی</h2>
-						<p>با استفاده از پروتکل‌های امنیتی پیشرفته و زیرساخت قدرتمند، امنیت داده‌های شما تضمین شده و پاسخگویی در کمتر از 200 میلی‌ثانیه انجام می‌شود.</p>
-					</div> <!-- /.text-wrapper -->
-				</div>
-			</div>
-		</div> <!-- /.block-style-twelve -->
-	</div>
-</div> <!-- /.fancy-feature-eight -->
-
-
-
-<div class="faq-classic with-bg">
-
+	</footer>
 </div>
 
-<div class="fancy-short-banner-four">
-	<div class="container">
-		<div class="bg-wrapper">
-			<div class="row align-items-center">
-				<div class="col-lg-6">
-					<div class="title">
-						<h6>همین حالا شروع کنید</h6>
-						<h2>عضو خبرنامه شوید و از آخرین به‌روزرسانی‌های API ها مطلع شوید</h2>
-					</div> <!-- /.title-style-one -->
-				</div>
-				<div class="col-lg-6">
-					<div class="form-wrapper">
-						<form action="#">
-							<input type="email" placeholder="آدرس ایمیل">
-							<button>عضویت</button>
-						</form>
-						<p class="font-rubik">از قبل حساب کاربری دارید؟ <a href="/auth/login">وارد شوید.</a></p>
-					</div> <!-- /.form-wrapper -->
-				</div>
-			</div>
-		</div> <!-- /.bg-wrapper -->
-	</div> <!-- /.container -->
-</div> <!-- /.fancy-short-banner-four -->
-
-
-
-
-<!--
-=====================================================
-	Footer Style Three
-=====================================================
--->
-<footer class="theme-footer-three pt-100">
-	<div class="top-footer">
-		<div class="container">
-			<div class="row justify-content-between">
-				<div class="col-lg-4 col-12 footer-about-widget" data-aos="fade-up" data-aos-duration="1200">
-					<a href="/" class="logo"><img src="/images/ap.png" alt="سرویس استعلام امیر پی"></a>
-				</div> <!-- /.about-widget -->
-				<div class="col-lg-2 col-md-4 footer-list" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="50">
-					<h5 class="footer-title">خدمات</h5>
-						<ul>
-							<li><a href="#">استعلام هویت</a></li>
-							<li><a href="#">استعلام حساب بانکی</a></li>
-							<li><a href="#">تطبیق اطلاعات</a></li>
-							<li><a href="#">API های استعلامی</a></li>
-							<li><a href="#">مستندات فنی</a></li>
-						</ul>
-				</div> <!-- /.footer-list -->
-				<div class="col-lg-2 col-md-4 footer-list" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="100">
-					<h5 class="footer-title">ارتباط باما</h5>
-					<ul>
-						<li><a href="about-us(doc).html">ارتباط با ما</a></li>
-							<li><a href="#">نمونه کارها</a></li>
-							<li><a href="#">تیم</a></li>
-							<li><a href="#">طرح ها و قیمت گذاری</a></li>
-							<li><a href="#">اخبار</a></li>
-					</ul>
-				</div> <!-- /.footer-list -->
-				<div class="col-lg-3 col-md-4 address-list" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="150">
-					<h5 class="footer-title">راه های ارتباطی</h5>
-					<p class="font-rubik">ایران، <br>تهران</p>
-					<ul class="info">
-						<li><a href="#">support@amirpay.ir</a></li>
-						<li><a href="#" class="mobile-num">021-12345678</a></li>
-					</ul>
-					<ul class="social-icon d-flex pt-15">
-						<li><a href="#"><i class="fa fa-facebook"></i></a></li>
-						<li><a href="#"><i class="fa fa-twitter"></i></a></li>
-						<li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-					</ul>
-				</div> <!-- /.footer-list -->
-			</div> <!-- /.row -->
-		</div> <!-- /.container -->
-	</div> <!-- /.top-footer -->
-	
-	<div class="container">
-		<div class="bottom-footer-content">
-			<div class="row">
-				<div class="col-lg-8 mr-auto">
-					<div class="d-md-flex align-items-center justify-content-between">
-						<ul class="order-md-last" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="50" data-aos-anchor=".theme-footer-three">
-							<li><a href="#">حریم شخصی</a></li>
-							<li><a href="#">امنیت</a></li>
-							<li><a href="#">شرایط</a></li>
-						</ul>
-						<p class="order-md-first" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="50" data-aos-anchor=".theme-footer-three">© 2024 سرویس استعلام امیر پی. تمامی حقوق محفوظ است.</p>
-					</div>
-				</div>
-			</div>
-		</div> <!-- /.bottom-footer -->
-	</div>
-</footer> <!-- /.theme-footer-three -->
-
-
-<!-- Scroll Top Button -->
-<button class="scroll-top">
-	<i class="fa fa-angle-up" aria-hidden="true"></i>
-</button>
+</body>
+</html>

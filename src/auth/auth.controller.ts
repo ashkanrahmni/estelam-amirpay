@@ -29,12 +29,14 @@ export class AuthController {
   constructor(private readonly authService: AuthService) { }
 
   @Get('login')
-  showLogin(@Res() res: ExpressResponse) {
+  showLogin(@Res() res: ExpressResponse, @Request() req: any) {
+    const success = req.query?.success;
     res.render('main', {
       title: 'ورود به سیستم - سرویس استعلام امیر پی',
       body: 'login',
       error: null,
-      success: null,
+      success: success || null,
+      query: req.query,
     });
   }
 
@@ -69,17 +71,22 @@ export class AuthController {
   }
 
   @Get('verify')
-  showVerify(@Res() res: ExpressResponse, @Request() req: any) {
+  async showVerify(@Res() res: ExpressResponse, @Request() req: any) {
     const pendingUserId = req.cookies?.pendingUserId;
     if (!pendingUserId) {
       return res.redirect('/auth/login');
     }
+    
+    // Get user phone number for display
+    const user = await this.authService.getUserById(pendingUserId);
+    const phone = user?.phone || '';
     
     res.render('main', {
       title: 'تایید هویت - سرویس استعلام امیر پی',
       body: 'verify',
       error: null,
       success: null,
+      phone: phone,
     });
   }
 
@@ -276,6 +283,200 @@ export class AuthController {
         },
         error.status || HttpStatus.INTERNAL_SERVER_ERROR,
       );
+    }
+  }
+
+  @Post('resend-code')
+  async resendCode(@Res() res: ExpressResponse, @Request() req: any) {
+    try {
+      const pendingUserId = req.cookies?.pendingUserId;
+      
+      if (!pendingUserId) {
+        return res.status(400).json({
+          success: false,
+          error: 'لطفا دوباره وارد شوید',
+        });
+      }
+
+      const result = await this.authService.resendVerificationCode(pendingUserId);
+      
+      if (result.success) {
+        return res.json({
+          success: true,
+          message: 'کد تایید مجدد ارسال شد',
+        });
+      }
+    } catch (error: any) {
+      return res.status(400).json({
+        success: false,
+        error: error.message || 'خطا در ارسال مجدد کد',
+      });
+    }
+  }
+
+  @Get('forgot-password')
+  showForgotPassword(@Res() res: ExpressResponse) {
+    res.render('main', {
+      title: 'فراموشی رمز عبور - سرویس استعلام امیر پی',
+      body: 'forgot-password',
+      error: null,
+      success: null,
+    });
+  }
+
+  @Post('forgot-password')
+  async forgotPassword(
+    @Res() res: ExpressResponse,
+    @Body('usernameOrPhone') usernameOrPhone: string,
+  ) {
+    try {
+      if (!usernameOrPhone) {
+        return res.render('main', {
+          title: 'فراموشی رمز عبور - سرویس استعلام امیر پی',
+          body: 'forgot-password',
+          error: 'لطفا نام کاربری یا شماره تلفن را وارد کنید',
+          success: null,
+        });
+      }
+
+      const result = await this.authService.forgotPassword(usernameOrPhone);
+      
+      if (result.success) {
+        // Store pending userId in cookie for password reset
+        res.cookie('resetPasswordUserId', result.data.userId, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'strict',
+          maxAge: 10 * 60 * 1000, // 10 minutes
+        });
+        
+        res.redirect('/auth/reset-password');
+      }
+    } catch (error: any) {
+      res.render('main', {
+        title: 'فراموشی رمز عبور - سرویس استعلام امیر پی',
+        body: 'forgot-password',
+        error: error.message || 'خطا در ارسال کد تایید',
+        success: null,
+      });
+    }
+  }
+
+  @Get('reset-password')
+  async showResetPassword(@Res() res: ExpressResponse, @Request() req: any) {
+    const resetPasswordUserId = req.cookies?.resetPasswordUserId;
+    if (!resetPasswordUserId) {
+      return res.redirect('/auth/forgot-password');
+    }
+    
+    // Get user phone number for display
+    const user = await this.authService.getUserById(resetPasswordUserId);
+    const phone = user?.phone || '';
+    
+    res.render('main', {
+      title: 'بازنشانی رمز عبور - سرویس استعلام امیر پی',
+      body: 'reset-password',
+      error: null,
+      success: null,
+      phone: phone,
+    });
+  }
+
+  @Post('reset-password')
+  async resetPassword(
+    @Res() res: ExpressResponse,
+    @Request() req: any,
+    @Body('verificationCode') verificationCode: string,
+    @Body('newPassword') newPassword: string,
+    @Body('confirmPassword') confirmPassword: string,
+  ) {
+    try {
+      const resetPasswordUserId = req.cookies?.resetPasswordUserId;
+      
+      if (!resetPasswordUserId) {
+        return res.render('main', {
+          title: 'بازنشانی رمز عبور - سرویس استعلام امیر پی',
+          body: 'reset-password',
+          error: 'لطفا دوباره درخواست بازنشانی رمز عبور دهید',
+          success: null,
+        });
+      }
+
+      if (!verificationCode || verificationCode.length !== 6) {
+        return res.render('main', {
+          title: 'بازنشانی رمز عبور - سرویس استعلام امیر پی',
+          body: 'reset-password',
+          error: 'کد تایید باید 6 رقم باشد',
+          success: null,
+        });
+      }
+
+      if (!newPassword || newPassword.length < 6) {
+        return res.render('main', {
+          title: 'بازنشانی رمز عبور - سرویس استعلام امیر پی',
+          body: 'reset-password',
+          error: 'رمز عبور باید حداقل 6 کاراکتر باشد',
+          success: null,
+        });
+      }
+
+      if (newPassword !== confirmPassword) {
+        return res.render('main', {
+          title: 'بازنشانی رمز عبور - سرویس استعلام امیر پی',
+          body: 'reset-password',
+          error: 'رمزهای عبور مطابقت ندارند',
+          success: null,
+        });
+      }
+
+      const result = await this.authService.resetPassword(
+        resetPasswordUserId,
+        verificationCode,
+        newPassword,
+      );
+      
+      if (result.success) {
+        // Clear reset password userId cookie
+        res.clearCookie('resetPasswordUserId');
+        
+        // Redirect to login with success message
+        res.redirect('/auth/login?success=رمز عبور با موفقیت تغییر یافت');
+      }
+    } catch (error: any) {
+      res.render('main', {
+        title: 'بازنشانی رمز عبور - سرویس استعلام امیر پی',
+        body: 'reset-password',
+        error: error.message || 'خطا در بازنشانی رمز عبور',
+        success: null,
+      });
+    }
+  }
+
+  @Post('resend-reset-code')
+  async resendResetCode(@Res() res: ExpressResponse, @Request() req: any) {
+    try {
+      const resetPasswordUserId = req.cookies?.resetPasswordUserId;
+      
+      if (!resetPasswordUserId) {
+        return res.status(400).json({
+          success: false,
+          error: 'لطفا دوباره درخواست بازنشانی رمز عبور دهید',
+        });
+      }
+
+      const result = await this.authService.resendVerificationCode(resetPasswordUserId);
+      
+      if (result.success) {
+        return res.json({
+          success: true,
+          message: 'کد تایید مجدد ارسال شد',
+        });
+      }
+    } catch (error: any) {
+      return res.status(400).json({
+        success: false,
+        error: error.message || 'خطا در ارسال مجدد کد',
+      });
     }
   }
 

@@ -1,221 +1,236 @@
-<!doctype html>
-<html lang="en" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="utf-8" />
-    <title>{{title}}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="/assets/images/favicon.ico">
-    
-    <!-- Bootstrap Css -->
-    <link href="/assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
-    <!-- Icons Css -->
-    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
-    <!-- App Css-->
-    <link href="/assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
-    <!-- Font Vazir-->
-    <link href="/assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
-    <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ویرایش کاربر | امیر پی</title>
+	<!-- Tailwind CSS CDN -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="icon" type="image/png" sizes="56x56" href="/images/fav-icon/icon.png">
 </head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-50">
+	<div class="min-h-screen flex">
+		<!-- Sidebar (Right) -->
+		<div class="w-80 bg-white border-l border-gray-200 flex flex-col shadow-xl">
+			<!-- Brand and Logo -->
+			<div class="p-6 border-b border-gray-200">
+				<div class="flex items-center gap-3 mb-2">
+					<div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center relative">
+						<span class="text-white font-bold text-xl">AP</span>
+						<div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+					</div>
+					<div>
+						<div class="font-bold text-gray-900">AmirPay | امیرپی</div>
+						<div class="text-xs text-gray-500 uppercase">امیر سلیمانی خوش اومدی</div>
+					</div>
+				</div>
+			</div>
 
-<body data-sidebar="dark">
-<div id="layout-wrapper">
-    <header id="page-topbar">
-        <div class="navbar-header">
-            <div class="d-flex">
-                <div class="navbar-brand-box">
-                    <a href="/dashboard" class="logo logo-dark">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                    <a href="/dashboard" class="logo logo-light">
-                        <span class="logo-sm"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="22"></span>
-                        <span class="logo-lg"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt="" height="18"></span>
-                    </a>
-                </div>
-                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
-                    <i class="mdi mdi-menu"></i>
-                </button>
-            </div>
-            <div class="d-flex">
-                <div class="dropdown d-inline-block">
-                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img class="rounded-circle header-profile-user" src="/assets/images/users/user-4.jpg" alt="Header Avatar">
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <a class="dropdown-item" href="#"><i class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i> مشخصات</a>
-                        <a class="dropdown-item" href="#"><i class="mdi mdi-wallet font-size-17 text-muted align-middle me-1"></i> کیف پول من</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item text-danger" href="/auth/logout"><i class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i> خروج</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    
-    <div class="vertical-menu">
-        <div data-simplebar class="h-100">
-            <div id="sidebar-menu">
-                <ul class="metismenu list-unstyled" id="side-menu">
-                    <li class="menu-title">پیشخوان</li>
-                    {{#if (eq role 'admin')}}
-                    <li>
-                        <a href="/admin/users" class="waves-effect">
-                            <i class="mdi mdi-account-group"></i>
-                            <span>لیست کاربران</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/requests" class="waves-effect">
-                            <i class="mdi mdi-chart-line"></i>
-                            <span>تعداد درخواست ها کلی</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/services" class="waves-effect">
-                            <i class="mdi mdi-link"></i>
-                            <span>لیست سرویس ها</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/settings" class="waves-effect">
-                            <i class="mdi mdi-cog"></i>
-                            <span>تنظیمات</span>
-                        </a>
-                    </li>
-                    {{/if}}
-                </ul>
-            </div>
-        </div>
-    </div>
-    
-    <div class="main-content">
-        <div class="page-content">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="page-title-box">
-                            <h4>ویرایش کاربر</h4>
-                            <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="/dashboard">داشبورد</a></li>
-                                <li class="breadcrumb-item"><a href="/admin/users">لیست کاربران</a></li>
-                                <li class="breadcrumb-item active">ویرایش کاربر</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
+			<!-- Navigation Menu -->
+			<nav class="flex-1 p-4 overflow-y-auto">
+				<ul class="space-y-2">
+					<li class="mb-4">
+						<div class="text-xs font-semibold text-gray-500 uppercase px-4 mb-2">پیشخوان</div>
+					</li>
+					{{#if (eq role 'admin')}}
+					<li>
+						<a href="/dashboard" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+							</svg>
+							صفحه اصلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/users" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+							</svg>
+							لیست کاربران
+						</a>
+					</li>
+					<li>
+						<a href="/admin/requests" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+							</svg>
+							تعداد درخواست ها کلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/services" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+							</svg>
+							لیست سرویس ها
+						</a>
+					</li>
+					<li>
+						<a href="/admin/settings" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+							</svg>
+							تنظیمات
+						</a>
+					</li>
+					{{/if}}
+				</ul>
+			</nav>
 
-                {{#if error}}
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{error}}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-                {{/if}}
+			<!-- Action Icons -->
+			<div class="p-4 border-t border-gray-200">
+				<div class="flex gap-2 mb-4">
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+						</svg>
+					</button>
+				</div>
+			</div>
 
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-body">
-                                <h4 class="card-title">ویرایش اطلاعات کاربر</h4>
-                                <p class="card-title-desc">ویرایش اطلاعات کاربر سیستم</p>
+			<!-- Footer -->
+			<div class="p-4 border-t border-gray-200 mt-auto">
+				<div class="flex items-center gap-2 mb-2">
+					<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+					</svg>
+					<span class="text-sm font-semibold text-gray-900">AmirPay | امیرپی</span>
+				</div>
+				<p class="text-xs text-gray-500 mb-1">© 1404 تمامی حقوق برای امیرپی بر محفوظ است</p>
+			</div>
+		</div>
 
-                                <form action="/admin/users/edit/{{userToEdit._id}}" method="POST">
-                                    <div class="mb-3 row">
-                                        <label for="username" class="col-md-2 col-form-label">نام کاربری</label>
-                                        <div class="col-md-10">
-                                            <input class="form-control" type="text" value="{{userToEdit.username}}" id="username" name="username" required>
-                                        </div>
-                                    </div>
+		<!-- Main Content Area (Left) -->
+		<div class="flex-1 flex flex-col overflow-hidden">
+			<!-- Header -->
+			<header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+				<div>
+					<div class="flex items-center gap-4 mb-2">
+						<h1 class="text-2xl font-bold text-gray-900">ویرایش کاربر</h1>
+						<div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+							</svg>
+						</div>
+					</div>
+					<p class="text-sm text-gray-600">ویرایش اطلاعات کاربر سیستم</p>
+				</div>
+				<div class="flex items-center gap-4">
+					<!-- User Menu -->
+					<div class="relative">
+						<button class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+							<div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+								{{#if role}}{{substring role 0 1}}{{else}}U{{/if}}
+							</div>
+						</button>
+					</div>
+				</div>
+			</header>
 
-                                    <div class="mb-3 row">
-                                        <label for="phone" class="col-md-2 col-form-label">شماره تلفن</label>
-                                        <div class="col-md-10">
-                                            <input class="form-control" type="tel" value="{{userToEdit.phone}}" id="phone" name="phone" required>
-                                        </div>
-                                    </div>
+			<!-- Main Content -->
+			<main class="flex-1 overflow-y-auto p-8 relative">
+				<!-- Background Graphics -->
+				<div class="absolute inset-0 opacity-5 pointer-events-none">
+					<svg class="absolute top-20 left-20 w-32 h-32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M50 20L70 40L50 50L30 40L50 20Z" fill="#3B82F6"/>
+						<path d="M30 40L50 50L30 60L10 50L30 40Z" fill="#60A5FA"/>
+					</svg>
+				</div>
 
-                                    <div class="mb-3 row">
-                                        <label for="email" class="col-md-2 col-form-label">ایمیل (اختیاری)</label>
-                                        <div class="col-md-10">
-                                            <input class="form-control" type="email" value="{{userToEdit.email}}" id="email" name="email">
-                                        </div>
-                                    </div>
+				<div class="relative z-10 max-w-4xl">
+					<!-- Error Alert -->
+					{{#if error}}
+					<div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+						<div class="flex items-center justify-between">
+							<p class="text-red-800 text-sm">{{error}}</p>
+							<button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					{{/if}}
 
-                                    <div class="mb-3 row">
-                                        <label for="firstName" class="col-md-2 col-form-label">نام</label>
-                                        <div class="col-md-10">
-                                            <input class="form-control" type="text" value="{{userToEdit.firstName}}" id="firstName" name="firstName">
-                                        </div>
-                                    </div>
+					<!-- Edit Form Card -->
+					<div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+						<div class="p-6 border-b border-gray-200">
+							<h2 class="text-xl font-bold text-gray-900">ویرایش اطلاعات کاربر</h2>
+						</div>
+						<form action="/admin/users/edit/{{userToEdit._id}}" method="POST" class="p-6 space-y-6">
+							<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+								<div>
+									<label for="username" class="block text-sm font-medium text-gray-700 mb-2">نام کاربری <span class="text-red-500">*</span></label>
+									<input type="text" id="username" name="username" value="{{userToEdit.username}}" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+								</div>
 
-                                    <div class="mb-3 row">
-                                        <label for="lastName" class="col-md-2 col-form-label">نام خانوادگی</label>
-                                        <div class="col-md-10">
-                                            <input class="form-control" type="text" value="{{userToEdit.lastName}}" id="lastName" name="lastName">
-                                        </div>
-                                    </div>
+								<div>
+									<label for="phone" class="block text-sm font-medium text-gray-700 mb-2">شماره تلفن <span class="text-red-500">*</span></label>
+									<input type="tel" id="phone" name="phone" value="{{userToEdit.phone}}" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+								</div>
 
-                                    <div class="mb-3 row">
-                                        <label for="wallet" class="col-md-2 col-form-label">کیف پول</label>
-                                        <div class="col-md-10">
-                                            <input class="form-control" type="number" value="{{userToEdit.wallet}}" id="wallet" name="wallet" step="0.01">
-                                        </div>
-                                    </div>
+								<div>
+									<label for="email" class="block text-sm font-medium text-gray-700 mb-2">ایمیل (اختیاری)</label>
+									<input type="email" id="email" name="email" value="{{userToEdit.email}}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+								</div>
 
-                                    <div class="mb-3 row">
-                                        <label for="role" class="col-md-2 col-form-label">نقش</label>
-                                        <div class="col-md-10">
-                                            <select class="form-control" id="role" name="role">
-                                                <option value="user" {{#if (eq userToEdit.role 'user')}}selected{{/if}}>کاربر</option>
-                                                <option value="admin" {{#if (eq userToEdit.role 'admin')}}selected{{/if}}>مدیر</option>
-                                            </select>
-                                        </div>
-                                    </div>
+								<div>
+									<label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">نام</label>
+									<input type="text" id="firstName" name="firstName" value="{{userToEdit.firstName}}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+								</div>
 
-                                    <div class="mb-3 row">
-                                        <label class="col-md-2 col-form-label">وضعیت</label>
-                                        <div class="col-md-10">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="isActive" id="isActive" {{#if userToEdit.isActive}}checked{{/if}}>
-                                                <label class="form-check-label" for="isActive">فعال</label>
-                                            </div>
-                                        </div>
-                                    </div>
+								<div>
+									<label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">نام خانوادگی</label>
+									<input type="text" id="lastName" name="lastName" value="{{userToEdit.lastName}}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+								</div>
 
-                                    <div class="row">
-                                        <div class="col-md-10 offset-md-2">
-                                            <a href="/admin/users" class="btn btn-secondary me-2">انصراف</a>
-                                            <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <footer class="footer">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-12">
-                        © <script>document.write(new Date().getFullYear())</script> ادمین استعلام
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </div>
-</div>
+								<div>
+									<label for="wallet" class="block text-sm font-medium text-gray-700 mb-2">کیف پول</label>
+									<input type="number" id="wallet" name="wallet" value="{{userToEdit.wallet}}" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+								</div>
 
-<div class="rightbar-overlay"></div>
+								<div>
+									<label for="role" class="block text-sm font-medium text-gray-700 mb-2">نقش</label>
+									<select id="role" name="role" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+										<option value="user" {{#if (eq userToEdit.role 'user')}}selected{{/if}}>کاربر</option>
+										<option value="admin" {{#if (eq userToEdit.role 'admin')}}selected{{/if}}>مدیر</option>
+									</select>
+								</div>
 
-<script src="/assets/libs/jquery/jquery.min.js"></script>
-<script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/assets/libs/metismenu/metisMenu.min.js"></script>
-<script src="/assets/libs/simplebar/simplebar.min.js"></script>
-<script src="/assets/libs/node-waves/waves.min.js"></script>
-<script src="/assets/js/app.js"></script>
+								<div>
+									<label class="block text-sm font-medium text-gray-700 mb-2">وضعیت</label>
+									<div class="flex items-center gap-2 mt-2">
+										<input type="checkbox" name="isActive" id="isActive" {{#if userToEdit.isActive}}checked{{/if}} class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+										<label for="isActive" class="text-sm text-gray-700">فعال</label>
+									</div>
+								</div>
+							</div>
+
+							<div class="flex items-center gap-4 pt-4 border-t border-gray-200">
+								<a href="/admin/users" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+									انصراف
+								</a>
+								<button type="submit" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+									ذخیره تغییرات
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
 </body>
 </html>
-

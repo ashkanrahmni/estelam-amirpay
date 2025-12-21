@@ -35,7 +35,7 @@ export class RequestLogService {
         if (options.responseData && options.responseData.cached === true) {
           typeRequest = 'local';
         } else {
-          typeRequest = 'jibit';
+          typeRequest = 'local';
         }
       }
       

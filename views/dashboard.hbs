@@ -1,571 +1,298 @@
-
-<!doctype html>
-<html lang="en" dir="rtl">
-
-
-<!-- Mirrored from theme-script.ir/templates/lexa/Lexa-RTL/RTL-lexa-Purple/ by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 13 Dec 2025 20:37:05 GMT -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="utf-8" />
-    <title>داشبورد | امیر پی</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
-    <meta content="Themesdesign" name="author" />
-    <!-- App favicon -->
-    <link rel="shortcut icon" href="assets/images/favicon.ico">
-
-    <!-- Bootstrap Css -->
-    <link href="assets/css/bootstrap-rtl.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
-    <!-- Icons Css -->
-    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
-    <!-- App Css-->
-    <link href="assets/css/app-rtl.min.css" id="app-style" rel="stylesheet" type="text/css" />
-    <link href="assets/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css"/>
-    <!-- Font Vazir-->
-    <link href="assets/css/font-vazir.css" rel="stylesheet" type="text/css"/>
-    <link href="assets/fontawesome/css/all.min.css" rel="stylesheet" type="text/css" />
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>داشبورد | امیر پی</title>
+	<!-- Tailwind CSS CDN -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="icon" type="image/png" sizes="56x56" href="/images/fav-icon/icon.png">
 </head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-50">
+	<div class="min-h-screen flex">
+		<!-- Sidebar (Right) -->
+		<div class="w-80 bg-white border-l border-gray-200 flex flex-col shadow-xl">
+			<!-- Brand and Logo -->
+			<div class="p-6 border-b border-gray-200">
+				<div class="flex items-center gap-3 mb-2">
+					<div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center relative">
+						<span class="text-white font-bold text-xl">AP</span>
+						<div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+					</div>
+					<div>
+						<div class="font-bold text-gray-900">AmirPay | امیرپی</div>
+						<div class="text-xs text-gray-500 uppercase">امیر سلیمانی خوش اومدی</div>
+					</div>
+				</div>
+			</div>
 
-<body data-sidebar="dark">
-
-<!-- <body data-layout="horizontal" data-topbar="colored"> -->
-
-<!-- Begin page -->
-<div id="layout-wrapper">
-
-    <header id="page-topbar">
-        <div class="navbar-header">
-            <div class="d-flex">
-                <!-- LOGO -->
-                <div class="navbar-brand-box">
-                    <a href="index-2.html" class="logo logo-dark">
-                    <span class="logo-sm">
-                        <img src="/images/ap.png"style="width: 100px;height:100px " alt="" height="22">
-                    </span>
-                        <span class="logo-lg">
-                        <img src="/images/ap.png"style="width: 100px;height:100px " alt="" height="17">
-                    </span>
-                    </a>
-
-                    <a href="#" class="logo logo-light">
-                    <span class="logo-sm">
-                        <img src="/images/ap.png" style="width: 100px;height:100px " alt="" height="22">
-                    </span>
-                        <span class="logo-lg">
-                        <img src="/images/ap.png" style="width: 100px;height:100px " alt="" height="18">
-                    </span>
-                    </a>
-                </div>
-
-                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
-                    <i class="mdi mdi-menu"></i>
-                </button>
-
-            </div>
-
-            <div class="d-flex">
-
-                <!-- App Search-->
-                <form class="app-search d-none d-lg-block">
-                    <div class="position-relative">
-                        <input type="text" class="form-control" placeholder="جستجو کردن...">
-                        <span class="fa fa-search"></span>
-                    </div>
-                </form>
-
-                <div class="dropdown d-inline-block d-lg-none me-2">
-                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right p-0"
-                         aria-labelledby="page-header-search-dropdown">
-
-                        <form class="p-3">
-                            <div class="form-group m-0">
-                                <div class="input-group">
-                                    <input type="text" class="form-control" placeholder="جستجو کردن ..." aria-label="Recipient's username">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-primary" type="submit"><i class="mdi mdi-magnify"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-
-
-    
-
-   
-
-                <div class="dropdown d-inline-block me-1">
-                  
-                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0"
-                         aria-labelledby="page-header-notifications-dropdown">
-                        <div class="p-3">
-                            <div class="row align-items-center">
-                                <div class="col">
-                                    <h5 class="m-0"> اطلاعیه ها (258) </h5>
-                                </div>
-                            </div>
-                        </div>
-                        <div data-simplebar style="max-height: 230px;">
-                            <a href="javascript:void(0);" class="text-reset notification-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-xs">
-                                    <span class="avatar-title border-success rounded-circle ">
-                                        <i class="mdi mdi-cart-outline"></i>
-                                    </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">سفارش شما ثبت شد</h6>
-                                        <div class="text-muted">
-                                            <p class="mb-1">اگر چندین زبان گرامر را با هم ترکیب کنند</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-
-                            <a href="javascript:void(0);" class="text-reset notification-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-xs">
-                                    <span class="avatar-title border-warning rounded-circle ">
-                                        <i class="mdi mdi-message"></i>
-                                    </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">پیام جدید دریافت شد</h6>
-                                        <div class="text-muted">
-                                            <p class="mb-1">شما 87 پیام خوانده نشده دارید</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-
-                            <a href="javascript:void(0);" class="text-reset notification-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-xs">
-                                    <span class="avatar-title border-info rounded-circle ">
-                                        <i class="mdi mdi-glass-cocktail"></i>
-                                    </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">کالای شما ارسال شده است</h6>
-                                        <div class="text-muted">
-                                            <p class="mb-1">این یک واقعیت ثابت است که یک خواننده این کار را خواهد کرد</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-
-                            <a href="javascript:void(0);" class="text-reset notification-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-xs">
-                                    <span class="avatar-title border-primary rounded-circle ">
-                                        <i class="mdi mdi-cart-outline"></i>
-                                    </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">سفارش شما ثبت شد</h6>
-                                        <div class="text-muted">
-                                            <p class="mb-1">متن ساختگی صنعت چاپ و حروفچینی.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-
-                            <a href="javascript:void(0);" class="text-reset notification-item">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar-xs">
-                                    <span class="avatar-title border-warning rounded-circle ">
-                                        <i class="mdi mdi-message"></i>
-                                    </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">پیام جدید دریافت شد</h6>
-                                        <div class="text-muted">
-                                            <p class="mb-1">شما 87 پیام خوانده نشده دارید</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="p-2 border-top">
-                            <a class="btn btn-sm btn-link font-size-14 w-100 text-center" href="javascript:void(0)">
-                                 مشاهده همه
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="dropdown d-inline-block">
-                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img class="rounded-circle header-profile-user" src="assets/images/users/user-4.jpg"
-                             alt="Header Avatar">
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item text-danger" href="#"><i class="mdi mdi-power font-size-17 text-muted align-middle mex-1 text-danger"></i> خروج</a>
-                    </div>
-                </div>
-
-                <div class="dropdown d-inline-block">
-                    <button type="button" class="btn header-item noti-icon right-bar-toggle waves-effect">
-                        <i class="mdi mdi-spin mdi-cog"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- ========== Left Sidebar Start ========== -->
-    <div class="vertical-menu">
-
-        <div data-simplebar class="h-100">
-
-            <!--- Sidemenu -->
-            <div id="sidebar-menu">
-                <!-- Left Menu Start -->
-                <ul class="metismenu list-unstyled" id="side-menu">
-                    <li class="menu-title">پیشخوان</li>
-                    {{#if (eq role 'user')}}
-				    <li>
-                        <a href="/dashboard/api-keys" class=" waves-effect">
-                            <i class="mdi mdi-key"></i>
-                            <span>لیست api key</span>
-                        </a>
-                    </li>
-					  <li>
-                        <a href="/dashboard/requests" class=" waves-effect">
-                            <i class="mdi mdi-format-list-bulleted"></i>
-                            <span>لیست درخواست ها</span>
-                        </a>
-                    </li>
-                    {{/if}}
-                    {{#if (eq role 'admin')}}
-              
-                    <li>
-                        <a href="/admin/users" class=" waves-effect">
-                            <i class="mdi mdi-account-group"></i>
-                            <span>لیست کاربران</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/admin/requests" class=" waves-effect">
-                            <i class="mdi mdi-chart-line"></i>
-                            <span>تعداد درخواست ها کلی</span>
-                        </a>
-                    </li>
-                        <li>
-                        <a href="/admin/services" class="waves-effect">
-                            <i class="mdi mdi-link"></i>
-                            <span>لیست سرویس ها</span>
-                        </a>
-                    </li>
+			<!-- Navigation Menu -->
+			<nav class="flex-1 p-4 overflow-y-auto">
+				<ul class="space-y-2">
+					<li class="mb-4">
+						<div class="text-xs font-semibold text-gray-500 uppercase px-4 mb-2">پیشخوان</div>
+					</li>
+					{{#if (eq role 'user')}}
 					<li>
-                        <a href="/admin/settings" class=" waves-effect">
-                            <i class="mdi mdi-cog"></i>
-                            <span>تنظیمات</span>
-                        </a>
-                    </li>
-                    {{/if}}
-                </ul>
-            </div>
-            <!-- Sidebar -->
-        </div>
-    </div>
-    <!-- Left Sidebar End -->
+						<a href="/dashboard" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+							</svg>
+							صفحه اصلی
+						</a>
+					</li>
+					<li>
+						<a href="/dashboard/api-keys" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+							</svg>
+							لیست API Key
+						</a>
+					</li>
+					<li>
+						<a href="/dashboard/requests" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+							</svg>
+							لیست درخواست ها
+						</a>
+					</li>
+					{{/if}}
+					{{#if (eq role 'admin')}}
+					<li>
+						<a href="/dashboard" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+							</svg>
+							صفحه اصلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/users" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+							</svg>
+							لیست کاربران
+						</a>
+					</li>
+					<li>
+						<a href="/admin/requests" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+							</svg>
+							تعداد درخواست ها کلی
+						</a>
+					</li>
+					<li>
+						<a href="/admin/services" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+							</svg>
+							لیست سرویس ها
+						</a>
+					</li>
+					<li>
+						<a href="/admin/settings" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+							</svg>
+							تنظیمات
+						</a>
+					</li>
+					{{/if}}
+				</ul>
+			</nav>
 
+			<!-- Action Icons -->
+			<div class="p-4 border-t border-gray-200">
+				<div class="flex gap-2 mb-4">
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+						</svg>
+					</button>
+					<button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors">
+						<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+						</svg>
+					</button>
+				</div>
+			</div>
 
+			<!-- Footer -->
+			<div class="p-4 border-t border-gray-200 mt-auto">
+				<div class="flex items-center gap-2 mb-2">
+					<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+					</svg>
+					<span class="text-sm font-semibold text-gray-900">AmirPay | امیرپی</span>
+				</div>
+				<p class="text-xs text-gray-500 mb-1">© 1404 تمامی حقوق برای امیرپی بر محفوظ است</p>
+			</div>
+		</div>
 
-    <!-- ============================================================== -->
-    <!-- Start right Content here -->
-    <!-- ============================================================== -->
-    <div class="main-content">
-        <div class="page-content">
-            <div class="container-fluid">
+		<!-- Main Content Area (Left) -->
+		<div class="flex-1 flex flex-col overflow-hidden">
+			<!-- Header -->
+			<header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+				<div>
+					<div class="flex items-center gap-4 mb-2">
+						<h1 class="text-2xl font-bold text-gray-900">AmirPay | امیرپی</h1>
+						<div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+							</svg>
+						</div>
+					</div>
+					<p class="text-sm text-gray-600">داشبورد</p>
+				</div>
+				<div class="flex items-center gap-4">
+					<!-- Search -->
+					<div class="relative hidden lg:block">
+						<input type="text" placeholder="جستجو..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none w-64">
+						<svg class="w-5 h-5 text-gray-400 absolute right-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+						</svg>
+					</div>
+					<!-- User Menu -->
+					<div class="relative">
+						<button class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+							<div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+								{{#if role}}{{substring role 0 1}}{{else}}U{{/if}}
+							</div>
+						</button>
+					</div>
+				</div>
+			</header>
 
-                <!-- start page title -->
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="page-title-box">
-                            <h4>داشبورد</h4>
-                            <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">امیر پی</a></li>
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">داشبورد</a></li>
-                                <li class="breadcrumb-item active">داشبورد</li>
-                            </ol>
-                        </div>
-                    </div>
-          
-                </div>
-                <!-- end page title -->
+			<!-- Main Content -->
+			<main class="flex-1 overflow-y-auto p-8 relative">
+				<!-- Background Graphics -->
+				<div class="absolute inset-0 opacity-5 pointer-events-none">
+					<!-- Airplane -->
+					<svg class="absolute top-20 left-20 w-32 h-32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M50 20L70 40L50 50L30 40L50 20Z" fill="#3B82F6"/>
+						<path d="M30 40L50 50L30 60L10 50L30 40Z" fill="#60A5FA"/>
+					</svg>
+					<!-- Globe -->
+					<svg class="absolute bottom-40 left-1/2 transform -translate-x-1/2 w-48 h-48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="50" cy="50" r="45" stroke="#3B82F6" stroke-width="2" fill="none"/>
+						<path d="M50 5 Q30 20 20 50 Q30 80 50 95 Q70 80 80 50 Q70 20 50 5" stroke="#60A5FA" stroke-width="1.5" fill="none"/>
+						<path d="M5 50 Q20 40 35 50 Q50 60 65 50 Q80 60 95 50" stroke="#60A5FA" stroke-width="1.5" fill="none"/>
+					</svg>
+					<!-- Payment Terminal -->
+					<div class="absolute bottom-20 right-20 w-32 h-20 bg-gradient-to-r from-blue-200 to-blue-300 rounded-lg opacity-20 flex items-center justify-center">
+						<span class="text-blue-800 font-bold text-sm">PAY</span>
+					</div>
+				</div>
 
-                <div class="row">
-                    {{#if (eq role "admin")}}
-                        <!-- Admin Dashboard Stats -->
-                        <div class="col-xl-3 col-sm-6">
-                            <div class="card mini-stat bg-primary">
-                                <div class="card-body mini-stat-img">
-                                    <div class="mini-stat-icon">
-                                        <i class="mdi mdi-account-group float-end"></i>
-                                    </div>
-                                    <div class="text-white">
-                                        <h6 class="text-uppercase mb-3 font-size-16 text-white">کاربران</h6>
-                                        <h2 class="mb-4 text-white">{{#if stats}}{{stats.totalUsers}}{{else}}0{{/if}}</h2>
-                                        <span class="badge bg-info">کل کاربران</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-3 col-sm-6">
-                            <div class="card mini-stat bg-primary">
-                                <div class="card-body mini-stat-img">
-                                    <div class="mini-stat-icon">
-                                        <i class="mdi mdi-file-document-multiple float-end"></i>
-                                    </div>
-                                    <div class="text-white">
-                                        <h6 class="text-uppercase mb-3 font-size-16 text-white">درخواست های انجام شده</h6>
-                                        <h2 class="mb-4 text-white">{{#if stats}}{{stats.totalRequestLogs}}{{else}}0{{/if}}</h2>
-                                        <span class="badge bg-success">موفق: {{#if stats}}{{stats.successfulRequests}}{{else}}0{{/if}}</span>
-                                        <span class="badge bg-danger ms-2">ناموفق: {{#if stats}}{{stats.failedRequests}}{{else}}0{{/if}}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-3 col-sm-6">
-                            <div class="card mini-stat bg-primary">
-                                <div class="card-body mini-stat-img">
-                                    <div class="mini-stat-icon">
-                                        <i class="mdi mdi-check-circle float-end"></i>
-                                    </div>
-                                    <div class="text-white">
-                                        <h6 class="text-uppercase mb-3 font-size-16 text-white">درخواست های موفق</h6>
-                                        <h2 class="mb-4 text-white">{{#if stats}}{{stats.successfulRequests}}{{else}}0{{/if}}</h2>
-                                        <span class="badge bg-info">درخواست موفق</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-3 col-sm-6">
-                            <div class="card mini-stat bg-primary">
-                                <div class="card-body mini-stat-img">
-                                    <div class="mini-stat-icon">
-                                        <i class="mdi mdi-close-circle float-end"></i>
-                                    </div>
-                                    <div class="text-white">
-                                        <h6 class="text-uppercase mb-3 font-size-16 text-white">درخواست های ناموفق</h6>
-                                        <h2 class="mb-4 text-white">{{#if stats}}{{stats.failedRequests}}{{else}}0{{/if}}</h2>
-                                        <span class="badge bg-danger">درخواست ناموفق</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {{else}}
-                        <!-- User Dashboard Stats -->
-                        <div class="col-xl-4 col-sm-6">
-                            <div class="card mini-stat bg-primary">
-                                <div class="card-body mini-stat-img">
-                                    <div class="mini-stat-icon">
-                                        <i class="mdi mdi-wallet float-end"></i>
-                                    </div>
-                                    <div class="text-white">
-                                        <h6 class="text-uppercase mb-3 font-size-16 text-white">موجودی کیف پول</h6>
-                                        <h2 class="mb-4 text-white">{{#if stats}}{{stats.wallet}}{{else}}0{{/if}} تومان</h2>
-                                        <span class="badge bg-info">موجودی فعلی</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-4 col-sm-6">
-                            <div class="card mini-stat bg-primary">
-                                <div class="card-body mini-stat-img">
-                                    <div class="mini-stat-icon">
-                                        <i class="mdi mdi-file-document-multiple float-end"></i>
-                                    </div>
-                                    <div class="text-white">
-                                        <h6 class="text-uppercase mb-3 font-size-16 text-white">تعداد درخواست ها</h6>
-                                        <h2 class="mb-4 text-white">{{#if stats}}{{stats.totalRequests}}{{else}}0{{/if}}</h2>
-                                        <span class="badge bg-success">کل درخواست ها</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-4 col-sm-6">
-                            <div class="card mini-stat bg-primary">
-                                <div class="card-body mini-stat-img">
-                                    <div class="mini-stat-icon">
-                                        <i class="mdi mdi-key-variant float-end"></i>
-                                    </div>
-                                    <div class="text-white">
-                                        <h6 class="text-uppercase mb-3 font-size-16 text-white">تعداد API Key</h6>
-                                        <h2 class="mb-4 text-white">{{#if stats}}{{stats.apiKeyCount}}{{else}}0{{/if}}</h2>
-                                        <span class="badge bg-info">کل API Key ها</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {{/if}}
-                </div>
-                <!-- end row -->
+				<div class="relative z-10">
+					<!-- Statistics Cards -->
+					<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+						{{#if (eq role "admin")}}
+							<!-- Admin Stats -->
+							<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+								<div class="text-4xl font-bold text-blue-600 mb-2">{{#if stats}}{{stats.totalUsers}}{{else}}0{{/if}}</div>
+								<div class="text-gray-600">کاربران</div>
+							</div>
+							<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+								<div class="text-4xl font-bold text-blue-600 mb-2">{{#if stats}}{{stats.totalRequestLogs}}{{else}}0{{/if}}</div>
+								<div class="text-gray-600">درخواست های انجام شده</div>
+								<div class="flex gap-2 mt-2">
+									<span class="text-xs text-green-600 bg-green-50 px-2 py-1 rounded">موفق: {{#if stats}}{{stats.successfulRequests}}{{else}}0{{/if}}</span>
+									<span class="text-xs text-red-600 bg-red-50 px-2 py-1 rounded">ناموفق: {{#if stats}}{{stats.failedRequests}}{{else}}0{{/if}}</span>
+								</div>
+							</div>
+							<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+								<div class="text-4xl font-bold text-blue-600 mb-2">{{#if stats}}{{stats.successfulRequests}}{{else}}0{{/if}}</div>
+								<div class="text-gray-600">درخواست های موفق</div>
+							</div>
+							<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+								<div class="text-4xl font-bold text-blue-600 mb-2">{{#if stats}}{{stats.failedRequests}}{{else}}0{{/if}}</div>
+								<div class="text-gray-600">درخواست های ناموفق</div>
+							</div>
+						{{else}}
+							<!-- User Stats -->
+							<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+								<div class="text-4xl font-bold text-blue-600 mb-2">{{#if stats}}{{stats.wallet}}{{else}}0{{/if}}</div>
+								<div class="text-gray-600">موجودی کیف پول</div>
+								<div class="text-xs text-gray-500 mt-1">تومان</div>
+							</div>
+							<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+								<div class="text-4xl font-bold text-blue-600 mb-2">{{#if stats}}{{stats.totalRequests}}{{else}}0{{/if}}</div>
+								<div class="text-gray-600">تعداد درخواست ها</div>
+							</div>
+							<div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+								<div class="text-4xl font-bold text-blue-600 mb-2">{{#if stats}}{{stats.apiKeyCount}}{{else}}0{{/if}}</div>
+								<div class="text-gray-600">تعداد API Key</div>
+							</div>
+						{{/if}}
+					</div>
 
-                <div class="row">
-      
-                    <div class="col-xl-12">
-                        <div class="card">
-                            <div class="card-body">
-                                <h4 class="card-title mb-4">آخرین درخواست ها</h4>
-
-                                <div class="table-responsive">
-                                    <table class="table align-middle table-centered table-vertical table-nowrap mb-1">
-                                        <thead>
-                                        <tr>
-                                            <th>شناسه</th>
-                                            <th>نوع درخواست</th>
-                                            <th>وضعیت</th>
-                                            <th>هزینه</th>
-                                            <th>تاریخ</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        {{#if recentRequestLogs}}
-                                            {{#each recentRequestLogs}}
-                                            <tr>
-                                                <td>#{{this._id}}</td>
-                                                <td>
-                                                    <i class="mdi mdi-api me-2"></i>{{this.endpointName}}
-                                                </td>
-                                                <td>
-                                                    {{#if this.success}}
-                                                        <span class="badge rounded-pill bg-success">موفق</span>
-                                                    {{else}}
-                                                        <span class="badge rounded-pill bg-danger">ناموفق</span>
-                                                    {{/if}}
-                                                </td>
-                                                <td>
-                                                    {{this.cost}} تومان
-                                                </td>
-                                                <td>
-                                                    {{this.createdAt}}
-                                                </td>
-                                            </tr>
-                                            {{/each}}
-                                        {{else}}
-                                            <tr>
-                                                <td colspan="5" class="text-center text-muted">
-                                                    هیچ درخواستی یافت نشد
-                                                </td>
-                                            </tr>
-                                        {{/if}}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- end row -->
-
-
-            </div>
-            <!-- container-fluid -->
-        </div>
-        <!-- End Page-content -->
-
-        <footer class="footer">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-12">
-                        © <script>document.write(new Date().getFullYear())</script> پنل امیر پی <span class="d-none d-sm-inline-block"> - ساخته شده با <i class="mdi mdi-heart text-danger"></i>تیم امیر پی</span>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </div>
-    <!-- end main content-->
-
-</div>
-<!-- END layout-wrapper -->
-
-<!-- Right Sidebar -->
-<div class="right-bar">
-    <div data-simplebar class="h-100">
-
-        <div class="rightbar-title d-flex align-items-center px-3 py-4">
-
-            <h5 class="m-0 mex-2">تنظیمات</h5>
-
-            <a href="javascript:void(0);" class="right-bar-toggle me-auto">
-                <i class="mdi mdi-close noti-icon"></i>
-            </a>
-        </div>
-
-        <!-- Settings -->
-        <hr class="mt-0" />
-        <h6 class="text-center mb-0">طرح بندی ها را انتخاب کنید</h6>
-
-        <div class="p-4">
-            <div class="mb-2">
-                <img src="assets/images/layouts/layout-1.jpg" class="img-thumbnail" alt="">
-            </div>
-            <div class="form-check form-switch mb-3">
-                <input type="checkbox" class="form-check-input theme-choice" id="light-mode-switch" checked />
-                <label class="form-check-label" for="light-mode-switch">حالت نور</label>
-            </div>
-
-            <div class="mb-2">
-                <img src="assets/images/layouts/layout-2.jpg" class="img-thumbnail" alt="">
-            </div>
-            <div class="form-check form-switch mb-3">
-                <input type="checkbox" class="form-check-input theme-choice" id="dark-mode-switch" data-bsStyle="assets/css/bootstrap-dark.min.css" data-appStyle="assets/css/app-dark.min.css" />
-                <label class="form-check-label" for="dark-mode-switch">حالت تاریک</label>
-            </div>
-
-            <div class="mb-2">
-                <img src="assets/images/layouts/layout-3.jpg" class="img-thumbnail" alt="">
-            </div>
-            <div class="form-check form-switch mb-5">
-                <input type="checkbox" class="form-check-input theme-choice" id="rtl-mode-switch" data-appStyle="assets/css/app.min.css" />
-                <label class="form-check-label" for="rtl-mode-switch">حالت LTR</label>
-            </div>
-
-
-        </div>
-
-    </div> <!-- end slimscroll-menu-->
-</div>
-<!-- /Right-bar -->
-
-<!-- Right bar overlay-->
-<div class="rightbar-overlay"></div>
-
-<!-- JAVASCRIPT -->
-<script src="assets/libs/jquery/jquery.min.js"></script>
-<script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="assets/libs/metismenu/metisMenu.min.js"></script>
-<script src="assets/libs/simplebar/simplebar.min.js"></script>
-<script src="assets/libs/node-waves/waves.min.js"></script>
-<script src="assets/libs/jquery-sparkline/jquery.sparkline.min.js"></script>
-
-<!--Morris Chart-->
-<script src="assets/libs/morris.js/morris.min.js"></script>
-<script src="assets/libs/raphael/raphael.min.js"></script>
-
-<script src="assets/js/pages/dashboard.init.js"></script>
-
-<script src="assets/js/app.js"></script>
-
+					<!-- Recent Requests Table -->
+					<div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+						<div class="p-6 border-b border-gray-200">
+							<h2 class="text-xl font-bold text-gray-900">آخرین درخواست ها</h2>
+						</div>
+						<div class="overflow-x-auto">
+							<table class="w-full">
+								<thead class="bg-gray-50">
+									<tr>
+										<th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">شناسه</th>
+										<th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">نوع درخواست</th>
+										<th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">وضعیت</th>
+										<th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">هزینه</th>
+										<th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاریخ</th>
+									</tr>
+								</thead>
+								<tbody class="bg-white divide-y divide-gray-200">
+									{{#if recentRequestLogs}}
+										{{#each recentRequestLogs}}
+										<tr class="hover:bg-gray-50 transition-colors">
+											<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#{{this._id}}</td>
+											<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+												<div class="flex items-center gap-2">
+													<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+														<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+													</svg>
+													{{this.endpointName}}
+												</div>
+											</td>
+											<td class="px-6 py-4 whitespace-nowrap">
+												{{#if this.success}}
+													<span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">موفق</span>
+												{{else}}
+													<span class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">ناموفق</span>
+												{{/if}}
+											</td>
+											<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{this.cost}} تومان</td>
+											<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{this.createdAt}}</td>
+										</tr>
+										{{/each}}
+									{{else}}
+										<tr>
+											<td colspan="5" class="px-6 py-12 text-center text-gray-500">
+												<svg class="w-12 h-12 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+													<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+												</svg>
+												هیچ درخواستی یافت نشد
+											</td>
+										</tr>
+									{{/if}}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
 </body>
-
-
-<!-- Mirrored from theme-script.ir/templates/lexa/Lexa-RTL/RTL-lexa-Purple/ by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 13 Dec 2025 20:37:29 GMT -->
 </html>

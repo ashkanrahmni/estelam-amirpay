@@ -1,73 +1,175 @@
-<!-- ===================================================
-	Loading Transition
-==================================================== -->
-<section>
-	<div id="preloader">
-		<div id="ctn-preloader" class="ctn-preloader">
-			<div class="animation-preloader">
-				<div class="spinner"></div>
-			</div>	
-		</div>
-	</div>
-</section>
-
-<!-- 
-=============================================
-	Sign In
-============================================== 
--->
-<div class="user-data-page clearfix d-lg-flex">
-	<div class="illustration-wrapper d-flex align-items-center justify-content-between flex-column">
-		<h3 class="font-rubik">هنوز حساب کاربری ندارید؟ <a href="/auth/register">ثبت نام کنید</a></h3>
-		<div class="illustration-holder">
-			<img src="/images/ils_08.svg" alt="" class="illustration">
-			<img src="/images/ils_08.1.svg" alt="" class="shapes shape-one">
-			<img src="/images/ils_08.2.svg" alt="" class="shapes shape-two">
-		</div>
-	</div> <!-- /.illustration-wrapper -->
-
-	<div class="form-wrapper">
-		<div class="d-flex justify-content-between">
-			<div class="logo"><a href="/"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt=""></a></div>
-			<a href="/" class="font-rubik go-back-button">برگشت به خانه</a>
-		</div>
-		<form action="/auth/login" method="POST" class="user-data-form mt-80 md-mt-40">
-			<h2>سلام رفیق،   <br> خوش اومدی!</h2>
-			<p class="header-info pt-30 pb-50">هنوز حساب کاربری ندارید؟ <a href="/auth/register">ثبت نام کنید</a></p>
-
-			{{> error}}
-
-			<div class="row">
-				<div class="col-12">
-					<div class="input-group-meta mb-80 sm-mb-70">
-						<label>نام کاربری یا شماره تلفن</label>
-						<input type="text" name="usernameOrPhone" placeholder="نام کاربری یا شماره تلفن" required>
+<!-- Modern Login Page -->
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 flex items-center justify-center p-4">
+	<div class="w-full max-w-6xl grid lg:grid-cols-2 gap-8 items-center">
+		<!-- Left Side - Illustration -->
+		<div class="hidden lg:flex flex-col items-center justify-center p-8">
+			<div class="relative w-full max-w-md">
+				<!-- Background Graphics -->
+				<div class="absolute inset-0 opacity-10">
+					<svg class="w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="200" cy="200" r="150" stroke="#3B82F6" stroke-width="2"/>
+						<path d="M200 50 Q100 100 50 200 Q100 300 200 350 Q300 300 350 200 Q300 100 200 50" stroke="#60A5FA" stroke-width="1.5" fill="none"/>
+					</svg>
+				</div>
+				<!-- Main Illustration -->
+				<div class="relative z-10 bg-white rounded-3xl shadow-2xl p-8">
+					<div class="text-center mb-6">
+						<div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+							<svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+							</svg>
+						</div>
+						<h3 class="text-2xl font-bold text-gray-800 mb-2">خوش آمدید!</h3>
+						<p class="text-gray-600">به پنل کاربری امیرپی خوش آمدید</p>
 					</div>
-				</div>
-				<div class="col-12">
-					<div class="input-group-meta mb-15">
-						<label>رمز ورود</label>
-						<input type="password" name="password" placeholder="رمز ورود وارد کنید" class="pass_log_id" required>
-						<span class="placeholder_icon"><span class="passVicon"><img src="/images/icon/view.svg" alt=""></span></span>
+					<div class="space-y-4">
+						<div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+							<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+							</svg>
+							<span class="text-gray-700">امنیت بالا</span>
+						</div>
+						<div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+							<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+							</svg>
+							<span class="text-gray-700">دسترسی سریع</span>
+						</div>
+						<div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+							<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+							</svg>
+							<span class="text-gray-700">رمزگذاری پیشرفته</span>
+						</div>
 					</div>
-				</div>
-				<div class="col-12">
-					<div class="agreement-checkbox d-flex justify-content-between align-items-center">
-						<a href="#">فراموشی رمز عبور؟</a>
-					</div> <!-- /.agreement-checkbox -->
-				</div>
-				<div class="col-12">
-					<button type="submit" class="theme-btn-one mt-50 mb-50">ورود</button>
-				</div>
-				<div class="col-12">
-					<p class="text-center font-rubik copyright-text">© 2024 سرویس استعلام امیر پی</p>
 				</div>
 			</div>
-		</form>
-	</div> <!-- /.form-wrapper -->
-</div> <!-- /.user-data-page -->
+			<p class="mt-6 text-gray-600 text-center">
+				هنوز حساب کاربری ندارید؟ 
+				<a href="/auth/register" class="text-blue-600 font-semibold hover:underline">ثبت نام کنید</a>
+			</p>
+		</div>
+
+		<!-- Right Side - Login Form -->
+		<div class="w-full max-w-md mx-auto">
+			<div class="bg-white rounded-2xl shadow-xl p-8">
+				<!-- Logo and Header -->
+				<div class="text-center mb-8">
+					<a href="/" class="inline-block mb-4">
+						<img src="/images/ap.png" alt="AmirPay" class="w-20 h-20 mx-auto">
+					</a>
+					<h2 class="text-3xl font-bold text-gray-900 mb-2">سلام رفیق، خوش اومدی!</h2>
+					<p class="text-gray-600">
+						هنوز حساب کاربری ندارید؟ 
+						<a href="/auth/register" class="text-blue-600 font-semibold hover:underline">ثبت نام کنید</a>
+					</p>
+				</div>
+
+				<!-- Error Messages -->
+				{{> error}}
+
+				<!-- Success Messages -->
+				{{#if success}}
+				<div class="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+					<div class="flex items-center gap-2">
+						<svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+						</svg>
+						<p class="text-green-800 text-sm">{{success}}</p>
+					</div>
+				</div>
+				{{/if}}
+
+				<!-- Login Form -->
+				<form action="/auth/login" method="POST" class="space-y-6">
+					<div>
+						<label for="usernameOrPhone" class="block text-sm font-medium text-gray-700 mb-2">
+							نام کاربری یا شماره تلفن
+						</label>
+						<div class="relative">
+							<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+								<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+								</svg>
+							</div>
+							<input 
+								type="text" 
+								id="usernameOrPhone"
+								name="usernameOrPhone" 
+								placeholder="نام کاربری یا شماره تلفن" 
+								required
+								class="w-full pr-10 pl-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+							>
+						</div>
+					</div>
+
+					<div>
+						<label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+							رمز ورود
+						</label>
+						<div class="relative">
+							<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+								<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+								</svg>
+							</div>
+							<input 
+								type="password" 
+								id="password"
+								name="password" 
+								placeholder="رمز ورود وارد کنید" 
+								required
+								class="w-full pr-10 pl-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all pass_log_id"
+							>
+							<button 
+								type="button" 
+								class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 passVicon"
+								onclick="togglePassword()"
+							>
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+
+					<div class="flex items-center justify-between">
+						<a href="/auth/forgot-password" class="text-sm text-blue-600 hover:underline font-medium">
+							فراموشی رمز عبور؟
+						</a>
+					</div>
+
+					<button 
+						type="submit" 
+						class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
+					>
+						ورود
+					</button>
+				</form>
+
+				<!-- Footer -->
+				<div class="mt-8 pt-6 border-t border-gray-200 text-center">
+					<a href="/" class="text-sm text-gray-600 hover:text-blue-600 transition-colors">
+						<svg class="w-4 h-4 inline-block ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+						</svg>
+						برگشت به خانه
+					</a>
+					<p class="text-xs text-gray-500 mt-4">© 1404 سرویس استعلام امیر پی</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 
 <script>
+function togglePassword() {
+	const passwordInput = document.getElementById('password');
+	const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+	passwordInput.setAttribute('type', type);
+}
+
 // Auto-hide flash messages after 5 seconds
 document.addEventListener('DOMContentLoaded', function() {
 	const flashMessages = document.querySelectorAll('.flash-message');

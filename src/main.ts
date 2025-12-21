@@ -59,7 +59,7 @@ async function bootstrap() {
     return a > b;
   });
   
-  const partials = ['landing', 'login', 'register', 'dashboard', 'error', 'verify', 'api-keys'];
+  const partials = ['landing', 'login', 'register', 'dashboard', 'error', 'verify', 'api-keys', 'forgot-password', 'reset-password'];
   partials.forEach(partialName => {
     const partialPath = join(viewsPath, `${partialName}.hbs`);
     if (fs.existsSync(partialPath)) {

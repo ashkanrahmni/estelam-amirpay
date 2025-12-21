@@ -1,61 +1,196 @@
-<!-- ===================================================
-	Loading Transition
-==================================================== -->
-<section>
-	<div id="preloader">
-		<div id="ctn-preloader" class="ctn-preloader">
-			<div class="animation-preloader">
-				<div class="spinner"></div>
-			</div>	
-		</div>
-	</div>
-</section>
-
-<!-- 
-=============================================
-	Verify Code
-============================================== 
--->
-<div class="user-data-page clearfix d-lg-flex">
-	<div class="illustration-wrapper d-flex align-items-center justify-content-between flex-column">
-		<h3 class="font-rubik">کد تایید را وارد کنید</h3>
-		<div class="illustration-holder">
-			<img src="/images/ils_08.svg" alt="" class="illustration">
-			<img src="/images/ils_08.1.svg" alt="" class="shapes shape-one">
-			<img src="/images/ils_08.2.svg" alt="" class="shapes shape-two">
-		</div>
-	</div> 
-
-	<div class="form-wrapper">
-		<div class="d-flex justify-content-between">
-			<div class="logo"><a href="/"><img style="width: 100px; height: 100px; " src="/images/ap.png" alt=""></a></div>
-			<a href="/auth/login" class="font-rubik go-back-button">برگشت به ورود</a>
-		</div>
-		<form action="/auth/verify" method="POST" class="user-data-form mt-80 md-mt-40">
-			<h2>تایید هویت</h2>
-			<p class="header-info pt-30 pb-50">کد تایید ارسال شده را وارد کنید</p>
-
-			{{> error}}
-
-			<div class="row">
-				<div class="col-12">
-					<div class="input-group-meta mb-80 sm-mb-70">
-						<label>کد تایید</label>
-						<input type="text" name="verificationCode" placeholder="کد تایید را وارد کنید" required maxlength="6" pattern="[0-9]{6}">
+<!-- Modern Verify Page -->
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 flex items-center justify-center p-4">
+	<div class="w-full max-w-6xl grid lg:grid-cols-2 gap-8 items-center">
+		<!-- Left Side - Illustration -->
+		<div class="hidden lg:flex flex-col items-center justify-center p-8">
+			<div class="relative w-full max-w-md">
+				<!-- Background Graphics -->
+				<div class="absolute inset-0 opacity-10">
+					<svg class="w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="200" cy="200" r="150" stroke="#3B82F6" stroke-width="2"/>
+						<path d="M200 50 Q100 100 50 200 Q100 300 200 350 Q300 300 350 200 Q300 100 200 50" stroke="#60A5FA" stroke-width="1.5" fill="none"/>
+					</svg>
+				</div>
+				<!-- Main Illustration -->
+				<div class="relative z-10 bg-white rounded-3xl shadow-2xl p-8">
+					<div class="text-center mb-6">
+						<div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+							<svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+							</svg>
+						</div>
+						<h3 class="text-2xl font-bold text-gray-800 mb-2">تایید هویت</h3>
+						<p class="text-gray-600">کد تایید ارسال شده را وارد کنید</p>
+					</div>
+					<div class="space-y-4">
+						<div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+							<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+							</svg>
+							<span class="text-gray-700">کد تایید 6 رقمی میباشد</span>
+						</div>
 					</div>
 				</div>
-				<div class="col-12">
-					<button type="submit" class="theme-btn-one mt-50 mb-50">تایید</button>
+			</div>
+			<div class="mt-6 text-gray-600 text-center">
+				<p class="mb-2">کد را دریافت نکردید؟</p>
+				<button 
+					id="resendBtn" 
+					disabled
+					class="text-blue-600 font-semibold hover:underline disabled:text-gray-400 disabled:cursor-not-allowed disabled:no-underline"
+				>
+					<span id="resendText">دریافت مجدد کد</span>
+					<span id="resendTimer" class="hidden"></span>
+				</button>
+			</div>
+		</div>
+
+		<!-- Right Side - Verify Form -->
+		<div class="w-full max-w-md mx-auto">
+			<div class="bg-white rounded-2xl shadow-xl p-8">
+				<!-- Logo and Header -->
+				<div class="text-center mb-8">
+					<a href="/" class="inline-block mb-4">
+						<img src="/images/ap.png" alt="AmirPay" class="w-20 h-20 mx-auto">
+					</a>
+					<h2 class="text-3xl font-bold text-gray-900 mb-2">تایید هویت</h2>
+					<p class="text-gray-600 mb-1">
+						کد تایید ارسال شده را وارد کنید
+					</p>
+					{{#if phone}}
+					<p class="text-sm text-gray-500">
+						کد به شماره <span class="font-semibold">{{phone}}</span> ارسال شد
+					</p>
+					{{/if}}
 				</div>
-				<div class="col-12">
-					<p class="text-center font-rubik copyright-text">© 2025 سرویس استعلام امیر پی</p>
+
+				<!-- Error Messages -->
+				{{> error}}
+
+				<!-- Success Messages -->
+				<div id="successMessage" class="hidden mb-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+					<p class="text-green-800 text-sm"></p>
+				</div>
+
+				<!-- Verify Form -->
+				<form action="/auth/verify" method="POST" class="space-y-6" id="verifyForm">
+					<div>
+						<label for="verificationCode" class="block text-sm font-medium text-gray-700 mb-2">
+							کد تایید <span class="text-red-500">*</span>
+						</label>
+						<div class="relative">
+							<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+								<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+								</svg>
+							</div>
+							<input 
+								type="text" 
+								id="verificationCode"
+								name="verificationCode" 
+								placeholder="کد تایید 6 رقمی را وارد کنید" 
+								required
+								maxlength="6"
+								pattern="[0-9]{6}"
+								class="w-full pr-10 pl-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-center text-2xl tracking-widest font-mono"
+							>
+						</div>
+						<p class="text-xs text-gray-500 mt-2 text-center">کد 6 رقمی به شماره شما ارسال شده است</p>
+					</div>
+
+					<button 
+						type="submit" 
+						class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
+					>
+						تایید
+					</button>
+				</form>
+
+				<!-- Footer -->
+				<div class="mt-8 pt-6 border-t border-gray-200 text-center">
+					<a href="/auth/login" class="text-sm text-gray-600 hover:text-blue-600 transition-colors">
+						<svg class="w-4 h-4 inline-block ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+						</svg>
+						برگشت به ورود
+					</a>
+					<p class="text-xs text-gray-500 mt-4">© 1404 سرویس استعلام امیر پی</p>
 				</div>
 			</div>
-		</form>
-	</div> <!-- /.form-wrapper -->
-</div> <!-- /.user-data-page -->
+		</div>
+	</div>
+</div>
 
 <script>
+let countdownInterval = null;
+let timeLeft = 120; // 2 minutes in seconds
+
+function startCountdown() {
+	const resendBtn = document.getElementById('resendBtn');
+	const resendText = document.getElementById('resendText');
+	const resendTimer = document.getElementById('resendTimer');
+	
+	resendBtn.disabled = true;
+	resendText.classList.add('hidden');
+	resendTimer.classList.remove('hidden');
+	
+	countdownInterval = setInterval(() => {
+		const minutes = Math.floor(timeLeft / 60);
+		const seconds = timeLeft % 60;
+		resendTimer.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+		
+		if (timeLeft <= 0) {
+			clearInterval(countdownInterval);
+			resendBtn.disabled = false;
+			resendText.classList.remove('hidden');
+			resendTimer.classList.add('hidden');
+			timeLeft = 120; // Reset timer
+		} else {
+			timeLeft--;
+		}
+	}, 1000);
+}
+
+function resendCode() {
+	const resendBtn = document.getElementById('resendBtn');
+	const successMessage = document.getElementById('successMessage');
+	const successText = successMessage.querySelector('p');
+	
+	resendBtn.disabled = true;
+	
+	fetch('/auth/resend-code', {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+		credentials: 'same-origin',
+	})
+	.then(response => response.json())
+	.then(data => {
+		if (data.success) {
+			successText.textContent = data.message || 'کد تایید مجدد ارسال شد';
+			successMessage.classList.remove('hidden');
+			
+			// Hide success message after 5 seconds
+			setTimeout(() => {
+				successMessage.classList.add('hidden');
+			}, 5000);
+			
+			// Start countdown
+			timeLeft = 120;
+			startCountdown();
+		} else {
+			alert(data.error || 'خطا در ارسال مجدد کد');
+			resendBtn.disabled = false;
+		}
+	})
+	.catch(error => {
+		console.error('Error:', error);
+		alert('خطا در ارسال مجدد کد');
+		resendBtn.disabled = false;
+	});
+}
+
 // Auto-hide flash messages after 5 seconds
 document.addEventListener('DOMContentLoaded', function() {
 	const flashMessages = document.querySelectorAll('.flash-message');
@@ -68,17 +203,47 @@ document.addEventListener('DOMContentLoaded', function() {
 	});
 
 	// Auto-focus on verification code input
-	const codeInput = document.querySelector('input[name="verificationCode"]');
+	const codeInput = document.getElementById('verificationCode');
 	if (codeInput) {
 		codeInput.focus();
-	}
-
-	// Format input to only accept numbers
-	if (codeInput) {
+		
+		// Format input to only accept numbers
 		codeInput.addEventListener('input', function(e) {
 			this.value = this.value.replace(/[^0-9]/g, '');
+			
+			// Auto-submit when 6 digits are entered
+			if (this.value.length === 6) {
+				// Optional: Auto-submit after a short delay
+				// setTimeout(() => {
+				// 	document.getElementById('verifyForm').submit();
+				// }, 500);
+			}
 		});
+		
+		// Handle paste event
+		codeInput.addEventListener('paste', function(e) {
+			e.preventDefault();
+			const pastedData = (e.clipboardData || window.clipboardData).getData('text');
+			const numbersOnly = pastedData.replace(/[^0-9]/g, '').substring(0, 6);
+			this.value = numbersOnly;
+			if (numbersOnly.length === 6) {
+				this.blur();
+			}
+		});
+	}
+	
+	// Setup resend button
+	const resendBtn = document.getElementById('resendBtn');
+	if (resendBtn) {
+		resendBtn.addEventListener('click', function(e) {
+			e.preventDefault();
+			if (!this.disabled) {
+				resendCode();
+			}
+		});
+		
+		// Start countdown on page load
+		startCountdown();
 	}
 });
 </script>
-
